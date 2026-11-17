@@ -38,3 +38,10 @@ body > div.d-flex .border-start { border-color: #080F1A !important; }
 .navbar .nav-link, .navbar .link-primary { color: #fff !important; font-weight: 600; }
 .navbar .nav-link:hover { color: #fff !important; box-shadow: inset 0 -4px 0 #00BCF2; }
 
+/* cards, fields and buttons: square with a black outline */
+.card { border: 2px solid #080F1A !important; border-radius: 0 !important; }
+.form-control, .form-select, .input-group-text { border: 2px solid #080F1A; border-radius: 0; }
+.input-group-text { background: #e6f8ff; }
+.form-control:focus { border-color: #00BCF2 !important; box-shadow: 0 0 0 .2rem rgba(0, 188, 242, .35) !important; }
+.btn { border-radius: 0; font-weight: 700; }
+.card.mx-auto.shadow { box-shadow: 8px 8px 0 #080F1A !important; }
