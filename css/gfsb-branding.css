@@ -45,3 +45,7 @@ body > div.d-flex .border-start { border-color: #080F1A !important; }
 .form-control:focus { border-color: #00BCF2 !important; box-shadow: 0 0 0 .2rem rgba(0, 188, 242, .35) !important; }
 .btn { border-radius: 0; font-weight: 700; }
 .card.mx-auto.shadow { box-shadow: 8px 8px 0 #080F1A !important; }
+
+footer[role="contentinfo"] { background: #080F1A !important; color: #D5DDE4; text-align: left !important; border-top: 0 !important; padding: 20px 28px !important; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+footer[role="contentinfo"]::before { content: "GFSB Room Booking · Built by University of Gibraltar students"; display: block; margin-bottom: 6px; }
+footer[role="contentinfo"] a { color: #D5DDE4 !important; }
