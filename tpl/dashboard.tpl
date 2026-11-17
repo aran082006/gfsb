@@ -1,5 +1,19 @@
 {include file='globalheader.tpl'}
 
+{* GFSB: welcome hero *}
+<section class="gfsb-hero">
+	<div class="gfsb-hero-text">
+		<small class="gfsb-kicker">GFSB HOUSE &middot; IRISH TOWN</small>
+		<h1>Book your<br>meeting room.</h1>
+		<p>Check what is free and book it. Four rooms, seven days a week.</p>
+		<div class="gfsb-hero-buttons">
+			<a class="gfsb-btn gfsb-btn-dark" href="{$Path}{Pages::SCHEDULE}">Book a room</a>
+			<a class="gfsb-btn" href="{$Path}{Pages::CALENDAR}">See the calendar</a>
+		</div>
+	</div>
+	<div class="gfsb-hero-side" aria-hidden="true"></div>
+</section>
+
 <div class="accordion" id="page-dashboard">
 	<div id="dashboardList">
 		{foreach from=$items item=dashboardItem}
