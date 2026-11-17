@@ -11,7 +11,10 @@
 			<a class="gfsb-btn" href="{$Path}{Pages::CALENDAR}">See the calendar</a>
 		</div>
 	</div>
-	<div class="gfsb-hero-side" aria-hidden="true"></div>
+	<div class="gfsb-hero-side" aria-hidden="true">
+			<div class="gfsb-sqlogo"><b>G</b><b>F</b><b>S</b><b>B</b></div>
+			<div class="gfsb-arrowsq">&#8599;</div>
+	</div>
 </section>
 
 <div class="accordion" id="page-dashboard">
