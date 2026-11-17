@@ -1,2 +1,23 @@
-/* GFSB Room Booking - custom style for LibreBooking 7.1.0
-   Empty on purpose: this is the factory look. We add the GFSB skin step by step. */
+/* LibreBooking's own colour variables (schedule grid) */
+:root {
+  --reservable: #ffffff;            /* free slot */
+  --unreservable: #D9DEE2;          /* not reservable */
+  --reserved: #080F1A;              /* booked by others */
+  --reservedMine: #14FF8A;          /* my reservations */
+  --reservedParticipating: #00BCF2; /* I participate */
+  --reservedPending: #D9DEE2;       /* not used: bookings are confirmed at once */
+  --pasttime: #D9DEE2;
+  --hiliteReservation: #00BCF2;
+  --label-text-on-light: #080F1A;
+  --label-text-on-dark: #ffffff;
+}
+
+/* main colour: buttons, links, badges */
+[data-bs-theme='default'] {
+  --primary: #080F1A;
+  --primary-hover: #26323F;
+  --primary-disabled: #9AA6B1;
+  --text-color-btn: #ffffff;
+}
+
+body { background: #f4fbff; }
