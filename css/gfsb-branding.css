@@ -161,3 +161,12 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 
 .schedule-legend .pending { display: none; }
 
+.fc .fc-button-primary { background: #080F1A; border: 2px solid #080F1A; border-radius: 0; text-transform: uppercase; font-weight: 700; }
+.fc .fc-button-primary:hover { background: #00BCF2; border-color: #080F1A; color: #080F1A; }
+.fc .fc-button-primary:not(:disabled).fc-button-active { background: #00BCF2; color: #080F1A; border-color: #080F1A; }
+.fc .fc-col-header-cell { background: #080F1A; }
+.fc .fc-col-header-cell-cushion { color: #fff; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+.fc .fc-day-today { background: #FFFFB8 !important; }
+.fc-theme-standard td, .fc-theme-standard th, .fc-theme-standard .fc-scrollgrid { border-color: #080F1A; }
+.fc .fc-event { border: 2px solid #080F1A; border-radius: 0; font-weight: 700; }
+
