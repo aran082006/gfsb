@@ -17,6 +17,12 @@
 	</div>
 </section>
 
+<div class="gfsb-steps">
+	<div><span class="gfsb-num">1</span><div><b>Choose a room</b><span>Pick one of our four rooms and a free time.</span></div></div>
+	<div><span class="gfsb-num">2</span><div><b>Choose your time</b><span>Pick the hours in 30-minute steps.</span></div></div>
+	<div><span class="gfsb-num">3</span><div><b>It is booked</b><span>Free time is confirmed at once.</span></div></div>
+</div>
+
 <div class="accordion" id="page-dashboard">
 	<div id="dashboardList">
 		{foreach from=$items item=dashboardItem}

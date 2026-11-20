@@ -73,3 +73,16 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 .gfsb-sqlogo b { display: grid; place-items: center; height: 84px; background: #fff; color: #080F1A; font-size: 44px; font-weight: 700; }
 .gfsb-arrowsq { position: absolute; right: 22px; bottom: 22px; width: 64px; height: 64px; display: grid; place-items: center; background: #00BCF2; color: #080F1A; font-size: 38px; }
 @media (max-width: 767px) { .gfsb-hero-side { min-height: 220px; } }
+
+.gfsb-hero { margin-bottom: 0; }
+.gfsb-steps { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid #080F1A; border-top: 0; margin-bottom: 24px; background: #fff; }
+.gfsb-steps > div { display: flex; gap: 14px; align-items: flex-start; padding: 20px 24px; border-right: 2px solid #080F1A; }
+.gfsb-steps > div:last-child { border-right: 0; }
+.gfsb-steps div div b { display: block; font-size: 1.05rem; color: #080F1A; }
+.gfsb-steps div div span { color: #556070; font-size: 0.9rem; }
+.gfsb-num { flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px; background: #080F1A; color: #00BCF2; font-weight: 700; font-size: 17px; }
+@media (max-width: 767px) {
+  .gfsb-steps { grid-template-columns: 1fr; }
+  .gfsb-steps > div { border-right: 0; border-bottom: 2px solid #080F1A; }
+  .gfsb-steps > div:last-child { border-bottom: 0; }
+}
