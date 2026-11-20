@@ -121,3 +121,36 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
   .gfsb-card { border-right: 0; border-top: 2px solid #080F1A; }
   .gfsb-card:first-child { border-top: 0; }
 }
+
+/* ---- dashboard: blocks under the rooms ---- */
+/* two columns; the rooms use the full width and go first; news on the right */
+*:has(> div > #announcementsDashboard) { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 20px; align-items: start; }
+*:has(> div > #announcementsDashboard) > div { min-width: 0; }
+*:has(> div > #announcementsDashboard) > div:has(> #availabilityDashboard) { order: -1; grid-column: 1 / -1; }
+*:has(> div > #announcementsDashboard) > div:has(> #announcementsDashboard) { grid-column: 2; }
+*:has(> div > #announcementsDashboard) .accordion-item { margin-bottom: 0 !important; }
+@media (max-width: 991px) {
+  *:has(> div > #announcementsDashboard) { grid-template-columns: 1fr; }
+  *:has(> div > #announcementsDashboard) > div:has(> #announcementsDashboard) { grid-column: auto; }
+}
+/* block look: black outline like the GFSB cards */
+.accordion-item.dashboard,
+.accordion-item.shadow { border: 2px solid #080F1A; border-radius: 0; box-shadow: none !important; }
+.accordion-button,
+.accordion-button:not(.collapsed) {
+  background: #fff; color: #080F1A !important; font-size: 1.05rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; box-shadow: none;
+  border-bottom: 2px solid #080F1A; border-radius: 0;
+}
+.accordion-button::after { display: none; }
+.accordion-button .badge { background: #080F1A !important; color: #fff; border-radius: 0; }
+/* always open */
+.accordion-collapse.collapse:not(.show) { display: block; }
+/* news = pink */
+.accordion-item:has(#announcementsContents) .accordion-button { background: #FF148A; }
+/* Today / Later this week strips: grey instead of yellow */
+.timespan.bg-warning { background: #D9DEE2 !important; color: #080F1A; border-bottom: 2px solid #080F1A !important; }
+/* bookings are confirmed at once: these blocks are not used */
+*:has(> div > #announcementsDashboard) > div:has(#PendingApprovalReservationsContents),
+*:has(> div > #announcementsDashboard) > div:has(#MissingCheckOutReservationsContents) { display: none; }
+
