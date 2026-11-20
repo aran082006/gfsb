@@ -158,3 +158,6 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 .gfsb-help-head { background: #00BCF2; border-bottom: 2px solid #080F1A; padding: 12px 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 .gfsb-help p { margin: 0; padding: 18px; font-family: ui-monospace, Consolas, monospace; line-height: 1.7; }
 @media (max-width: 991px) { .gfsb-help { grid-column: auto; } }
+
+.schedule-legend .pending { display: none; }
+
