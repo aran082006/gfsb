@@ -86,3 +86,38 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
   .gfsb-steps > div { border-right: 0; border-bottom: 2px solid #080F1A; }
   .gfsb-steps > div:last-child { border-bottom: 0; }
 }
+
+/* ---- dashboard: room cards (one colour per room, by position) ---- */
+.gfsb-rooms { margin: 0 0 24px 0; }
+.gfsb-rooms-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 16px; }
+.gfsb-rooms-head h2 { font-size: 1.7rem; font-weight: 700; margin: 0 0 4px 0; color: #080F1A; }
+.gfsb-rooms-sub { color: #556070; font-size: 0.9rem; }
+.gfsb-rooms-help { margin: 8px 0 0 0; font-size: 0.95rem; color: #080F1A; }
+.gfsb-section-title { font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem; color: #556070; margin: 18px 0 8px 0; }
+.gfsb-cards { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid #080F1A; background: #fff; }
+.gfsb-card { border-right: 2px solid #080F1A; display: flex; flex-direction: column; }
+.gfsb-card:last-child { border-right: 0; }
+.gfsb-card-band { height: 84px; border-bottom: 2px solid #080F1A; }
+.gfsb-band-1 { background: #00BCF2; }
+.gfsb-band-2 { background: #FC5914; }
+.gfsb-band-3 { background: #FFFF14; }
+.gfsb-band-4 { background: #FF148A; }
+.gfsb-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.gfsb-card-title { font-size: 1.15rem; font-weight: 700; margin: 8px 0 6px 0; }
+.gfsb-card-title a { color: #080F1A; text-decoration: none; }
+.gfsb-card-title a:hover { text-decoration: underline; }
+.gfsb-card-availability { font-size: 0.85rem; color: #556070; min-height: 2.6em; }
+.gfsb-card-button { text-align: center; margin-top: auto; padding: 10px; font-size: 0.85rem; }
+.gfsb-badge { align-self: flex-start; font-size: 0.7rem; font-weight: 700; padding: 4px 8px; letter-spacing: 0.5px; text-transform: uppercase; }
+.gfsb-badge-free { background: #14FF8A; color: #080F1A; }
+.gfsb-badge-busy { background: #080F1A; color: #fff; }
+@media (max-width: 1199px) {
+  .gfsb-cards { grid-template-columns: repeat(2, 1fr); }
+  .gfsb-card:nth-child(2n) { border-right: 0; }
+  .gfsb-card:nth-child(n+3) { border-top: 2px solid #080F1A; }
+}
+@media (max-width: 575px) {
+  .gfsb-cards { grid-template-columns: 1fr; }
+  .gfsb-card { border-right: 0; border-top: 2px solid #080F1A; }
+  .gfsb-card:first-child { border-top: 0; }
+}
