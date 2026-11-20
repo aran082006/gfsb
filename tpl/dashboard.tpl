@@ -28,6 +28,10 @@
 		{foreach from=$items item=dashboardItem}
 			<div>{$dashboardItem->PageLoad()}</div>
 		{/foreach}
+		<div class="gfsb-help">
+			<div class="gfsb-help-head">Need a hand?</div>
+			<p>GFSB House, 122 Irish Town<br>gfsb@gfsb.gi<br>+350 200 47722</p>
+		</div>
 	</div>
 
 	{include file="javascript-includes.tpl"}
