@@ -196,3 +196,6 @@ footer[role="contentinfo"]::before { margin-bottom: 0; }
 .reservation.row > div:nth-child(3) { grid-column: 1; grid-row: 2; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 .reservation.row > div:nth-child(4) { grid-column: 2; grid-row: 1; justify-self: end; border: 2px solid #080F1A; padding: 2px 8px; font-family: ui-monospace, Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
 .reservation.row:hover { background: #f4fbff; }
+
+/* hide the day strips that have no reservations */
+.timespan:has(+ .timespan), .timespan:last-child { display: none; }
