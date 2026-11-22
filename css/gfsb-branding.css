@@ -258,3 +258,12 @@ footer[role="contentinfo"]::before { margin-bottom: 0; }
 .schedule-dates .bi-house-fill::before { content: "TODAY"; }
 .schedule-dates .bi-arrow-left-circle-fill::before { content: "\2190"; }
 .schedule-dates .bi-arrow-right-circle-fill::before { content: "\2192"; }
+
+/* Bookings: grid and legend like the design */
+table.reservations { border: 2px solid #080F1A; margin-bottom: 18px; }
+table.reservations thead td, table.reservations thead tr.today td { background: #080F1A !important; color: #fff !important; font-family: ui-monospace, Consolas, monospace; font-size: 12px; border-color: #444 !important; }
+table.reservations td.slot { border-color: #BFC7CE; }
+table.reservations td.pasttime { background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 8px); }
+.schedule-legend > div { justify-content: flex-start !important; gap: 8px 12px !important; }
+.legend { border: 2px solid #080F1A !important; border-radius: 0 !important; padding: 4px 10px !important; font-size: 13px; }
+
