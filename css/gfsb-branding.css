@@ -205,3 +205,11 @@ footer[role="contentinfo"]::before { margin-bottom: 0; }
 .btn { text-transform: uppercase; letter-spacing: 0.07em; }
 .card.shadow a:not(.btn) { color: #080F1A; text-decoration: underline; }
 .col-md-6.col-12.mx-auto.mt-5 { max-width: 560px; }
+
+/* register page like the design */
+#registration-box { max-width: 700px; }
+#registration-box h1 { text-align: left !important; font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; border-bottom: 2px solid #080F1A !important; padding-bottom: 12px; margin-bottom: 18px; }
+#registration-box label.reg { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; font-weight: 500 !important; letter-spacing: 0.1em; text-transform: uppercase; }
+#registration-box .bi-asterisk { color: #080F1A !important; font-size: 0.6rem; }
+#registration-box .form-control, #registration-box .form-select { min-height: 44px; font-size: 15px; }
+#registration-box .btn-primary { padding: 14px; }
