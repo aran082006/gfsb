@@ -185,3 +185,14 @@ body, .btn, input, select, textarea { font-family: "Helvetica Neue", Helvetica, 
 
 footer[role="contentinfo"] { display: flex !important; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 24px; }
 footer[role="contentinfo"]::before { margin-bottom: 0; }
+
+/* Upcoming Reservations: a list like the GFSB design */
+.timespan { border: 2px solid #080F1A !important; padding: 3px 8px !important; margin: 14px 0 10px; font-weight: 700; font-size: 13px; }
+.timespan:first-child { margin-top: 0; }
+.reservation.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; margin: 0 !important; padding: 12px 0 !important; border-bottom: 1px solid #D9DEE2 !important; cursor: pointer; }
+.reservation.row > div { width: auto; max-width: none; padding: 0; }
+.reservation.row > div:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 700; font-size: 1.05rem; }
+.reservation.row > div:nth-child(2) { grid-column: 2; grid-row: 2; text-align: right; font-size: 13px; color: #556070; }
+.reservation.row > div:nth-child(3) { grid-column: 1; grid-row: 2; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.reservation.row > div:nth-child(4) { grid-column: 2; grid-row: 1; justify-self: end; border: 2px solid #080F1A; padding: 2px 8px; font-family: ui-monospace, Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+.reservation.row:hover { background: #f4fbff; }
