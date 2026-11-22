@@ -170,3 +170,9 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 .fc-theme-standard td, .fc-theme-standard th, .fc-theme-standard .fc-scrollgrid { border-color: #080F1A; }
 .fc .fc-event { border: 2px solid #080F1A; border-radius: 0; font-weight: 700; }
 
+/* Past Reservations is not in the design */
+*:has(> div > #announcementsDashboard) > div:has(#dashboardContents) { display: none; }
+/* square corners on every block */
+.accordion-item, .accordion-item:first-of-type, .accordion-item:last-of-type { border-radius: 0; }
+.accordion-item:first-of-type > .accordion-header .accordion-button,
+.accordion-item:last-of-type > .accordion-header .accordion-button.collapsed { border-radius: 0; }
