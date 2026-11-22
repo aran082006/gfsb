@@ -178,3 +178,7 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 .accordion-item:last-of-type > .accordion-header .accordion-button.collapsed { border-radius: 0; }
 
 body, .btn, input, select, textarea { font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+
+/* Upcoming takes two rows so News and Need a hand stack on the right */
+*:has(> div > #announcementsDashboard) > div:has(#UpcomingReservationsContents) { grid-row: span 2; }
+@media (max-width: 991px) { *:has(> div > #announcementsDashboard) > div:has(#UpcomingReservationsContents) { grid-row: auto; } }
