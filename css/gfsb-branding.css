@@ -200,5 +200,8 @@ footer[role="contentinfo"]::before { margin-bottom: 0; }
 /* hide the day strips that have no reservations */
 .timespan:has(+ .timespan), .timespan:last-child { display: none; }
 
+/* login card like the design */
 .card.shadow { box-shadow: 8px 8px 0 #080F1A !important; }
-
+.btn { text-transform: uppercase; letter-spacing: 0.07em; }
+.card.shadow a:not(.btn) { color: #080F1A; text-decoration: underline; }
+.col-md-6.col-12.mx-auto.mt-5 { max-width: 560px; }
