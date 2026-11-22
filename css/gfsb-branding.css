@@ -199,3 +199,6 @@ footer[role="contentinfo"]::before { margin-bottom: 0; }
 
 /* hide the day strips that have no reservations */
 .timespan:has(+ .timespan), .timespan:last-child { display: none; }
+
+.card.shadow { box-shadow: 8px 8px 0 #080F1A !important; }
+
