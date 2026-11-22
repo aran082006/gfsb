@@ -213,3 +213,7 @@ footer[role="contentinfo"]::before { margin-bottom: 0; }
 #registration-box .bi-asterisk { color: #080F1A !important; font-size: 0.6rem; }
 #registration-box .form-control, #registration-box .form-select { min-height: 44px; font-size: 15px; }
 #registration-box .btn-primary { padding: 14px; }
+
+.legend.pending { display: none; }
+.legend.reserved:not(.pending) { color: #fff !important; }
+
