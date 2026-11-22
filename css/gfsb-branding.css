@@ -267,3 +267,6 @@ table.reservations td.pasttime { background-image: repeating-linear-gradient(135
 .schedule-legend > div { justify-content: flex-start !important; gap: 8px 12px !important; }
 .legend { border: 2px solid #080F1A !important; border-radius: 0 !important; padding: 4px 10px !important; font-size: 13px; }
 
+.gfsb-dot { display: inline-block; width: 13px; height: 13px; border: 2px solid #080F1A; margin-right: 8px; vertical-align: -1px; }
+table.reservations td.resourcename { background: #fff !important; font-weight: 700; }
+table.reservations td.resourcename a { color: #080F1A !important; text-decoration: none; }
