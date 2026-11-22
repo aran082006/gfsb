@@ -246,3 +246,15 @@ footer[role="contentinfo"]::before { margin-bottom: 0; }
 .schedule_title { flex: 0 0 100% !important; max-width: 100% !important; text-align: left; }
 #schedule-title::before { content: "FIND A TIME"; display: block; font-family: ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 0.14em; margin: 8px 0 6px; }
 #schedule-title::after { content: "GFSB Rooms"; display: block; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 18px; }
+
+/* Bookings: date navigation like the design */
+.schedule-dates { justify-content: flex-start !important; align-items: center; gap: 8px !important; margin: 0 0 18px !important; font-family: ui-monospace, Consolas, monospace; font-size: 0.95rem !important; text-transform: uppercase; letter-spacing: 0.05em; }
+.schedule-dates a:nth-of-type(2) { order: -1; }
+.schedule-dates a:nth-of-type(3) { order: 1; }
+.schedule-dates a:nth-of-type(1) { order: 2; }
+.schedule-dates .change-date { display: inline-block; border: 2px solid #080F1A; padding: 8px 16px; color: #080F1A !important; text-decoration: none; line-height: 1; font-weight: 700; }
+.schedule-dates .change-date:hover { background: #080F1A; color: #fff !important; }
+.schedule-dates .change-date .bi::before { font-family: inherit !important; font-weight: 700; }
+.schedule-dates .bi-house-fill::before { content: "TODAY"; }
+.schedule-dates .bi-arrow-left-circle-fill::before { content: "\2190"; }
+.schedule-dates .bi-arrow-right-circle-fill::before { content: "\2192"; }
