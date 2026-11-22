@@ -217,3 +217,10 @@ footer[role="contentinfo"]::before { margin-bottom: 0; }
 .legend.pending { display: none; }
 .legend.reserved:not(.pending) { color: #fff !important; }
 
+/* calendars: fixes on top of the calendar skin */
+.fc .fc-toolbar-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+.fc .fc-button-primary { color: #fff; }
+.fc .fc-button-primary.fc-button-active, .fc .fc-button-primary:not(:disabled).fc-button-active { background: #00BCF2 !important; color: #080F1A !important; border-color: #080F1A !important; }
+.fc .fc-button-primary:disabled { background: #D9DEE2; border-color: #080F1A; color: #080F1A; opacity: 1; }
+.fc .fc-day-past { background: #fff !important; }
+.fc .fc-day-other { background: #F3F8FB !important; }
