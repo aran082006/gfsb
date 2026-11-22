@@ -176,3 +176,5 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 .accordion-item, .accordion-item:first-of-type, .accordion-item:last-of-type { border-radius: 0; }
 .accordion-item:first-of-type > .accordion-header .accordion-button,
 .accordion-item:last-of-type > .accordion-header .accordion-button.collapsed { border-radius: 0; }
+
+body, .btn, input, select, textarea { font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
