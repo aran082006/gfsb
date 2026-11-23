@@ -295,3 +295,12 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 .select2-dropdown { border: 2px solid #080F1A !important; border-radius: 0 !important; }
 .select2-container--default .select2-results__option--highlighted[aria-selected], .select2-container--default .select2-results__option--highlighted { background: #00BCF2 !important; color: #080F1A !important; }
 
+/* calendars: a bit bigger than n11 */
+#calendar, #filter, #resourceGroupsContainer { max-width: 1240px !important; }
+.fc { font-size: 0.92rem; }
+.fc .fc-toolbar-title { font-size: 1.8rem; }
+.fc .fc-daygrid-day-frame { min-height: 100px; }
+.fc .fc-daygrid-day-number { font-size: 13px; padding: 5px 8px; }
+.fc .fc-col-header-cell-cushion { font-size: 0.75rem; padding: 7px 4px; }
+.fc .fc-event { font-size: 12px; padding: 2px 6px; }
+.fc .fc-button { padding: 7px 14px; font-size: 0.8rem; }
