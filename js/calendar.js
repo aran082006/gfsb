@@ -309,7 +309,12 @@ function Calendar(opts) {
       select.on('change', sync);
       sync();
       wrap.append(btn).append(list);
-      $('#filter').append(wrap);
+      var toolbar = $('.fc-header-toolbar').first();
+      if (toolbar.length) {
+        toolbar.append(wrap);
+      } else {
+        $('#filter').append(wrap);
+      }
     })();
 
     $('.reservation').each(function (index, value) {
