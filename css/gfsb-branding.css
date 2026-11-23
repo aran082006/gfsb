@@ -333,3 +333,8 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 .fc .fc-list-day-cushion { background: #080F1A !important; color: #fff; font-weight: 700; }
 .fc .fc-list-event:hover td { background: #FFFFB8; }
 
+/* week view: past days keep a black, readable header */
+.fc .fc-col-header-cell.fc-day-past, .fc th.fc-day-past { background: #080F1A !important; }
+.fc .fc-col-header-cell.fc-day-past .fc-col-header-cell-cushion { color: #fff !important; }
+.fc .fc-timegrid-col.fc-day-past { background: #F3F8FB !important; }
+
