@@ -304,3 +304,7 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 .fc .fc-col-header-cell-cushion { font-size: 0.75rem; padding: 7px 4px; }
 .fc .fc-event { font-size: 12px; padding: 2px 6px; }
 .fc .fc-button { padding: 7px 14px; font-size: 0.8rem; }
+
+/* calendar filter: only All Reservations and the rooms */
+.select2-results__option[id$="-s1"] { display: none; }
+#showResourceGroups, #resourceGroupsContainer { display: none !important; }
