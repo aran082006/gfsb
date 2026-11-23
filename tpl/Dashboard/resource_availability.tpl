@@ -6,7 +6,7 @@
             <div class="gfsb-rooms-sub">Availability for the next days &middot; Members &pound;20 per hour &middot; Non-members &pound;40 per hour</div>
             <p class="gfsb-rooms-help">Press <b>Reserve</b> on a free room, or open <b>Schedule</b> in the menu to find a time on any other day.</p>
         </div>
-        <a class="gfsb-btn gfsb-btn-dark" href="{$Path}{Pages::SCHEDULE}">See the full schedule</a>
+        <a class="gfsb-btn gfsb-btn-dark" href="{$Path}{Pages::CALENDAR}">See the full calendar</a>
     </div>
 
     {* Section settings *}

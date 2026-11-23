@@ -7,7 +7,7 @@
 		<h1>Book your<br>meeting room.</h1>
 		<p>Check what is free and book it. Four rooms, seven days a week.</p>
 		<div class="gfsb-hero-buttons">
-			<a class="gfsb-btn gfsb-btn-dark" href="{$Path}{Pages::SCHEDULE}">Book a room</a>
+			<a class="gfsb-btn gfsb-btn-dark" href="{$Path}{Pages::CALENDAR}">Book a room</a>
 			<a class="gfsb-btn" href="{$Path}{Pages::CALENDAR}">See the calendar</a>
 		</div>
 	</div>
