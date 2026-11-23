@@ -40,7 +40,7 @@ function Calendar(opts) {
         return 'timeGridDay';
       case 'month':
       default:
-        return 'dayGridMonth';
+        return 'dayGridThirty';
     }
   }
 
@@ -73,18 +73,41 @@ function Calendar(opts) {
       elements.loadingIndicator.addClass('d-none');
     }
 
+    // GFSB: step 31 days in the 30-day view, a week in the week views and a day in the day view
+    function gfsbStep(direction) {
+      var type = _fullCalendar.view.type;
+      var days = type === 'dayGridThirty' ? 31 : type === 'timeGridDay' ? 1 : 7;
+      var d = new Date(_fullCalendar.getDate().getTime());
+      d.setDate(d.getDate() + direction * days);
+      return d;
+    }
+
     var calendarElement = document.getElementById('calendar');
     var timeFormat = getTimeFormatOptions(_options.timeFormat);
 
     _fullCalendar = new FullCalendar.Calendar(calendarElement, {
       themeSystem: 'standard',
       headerToolbar: {
-        left: 'prev,next,today',
+        left: 'prev30,next30,today',
         center: 'title',
-        right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek',
+        right: 'dayGridThirty,timeGridWeek,timeGridDay,listWeek',
       },
       buttonText: {
         today: _options.todayText,
+      },
+      customButtons: {
+        prev30: {
+          icon: 'chevron-left',
+          click: function () {
+            _fullCalendar.gotoDate(gfsbStep(-1));
+          },
+        },
+        next30: {
+          icon: 'chevron-right',
+          click: function () {
+            _fullCalendar.gotoDate(gfsbStep(1));
+          },
+        },
       },
       allDaySlot: false,
       weekNumbers: _options.showWeekNumbers,
@@ -108,12 +131,13 @@ function Calendar(opts) {
         var startStr;
         // Use currentStart to maintain a stable URL across all main views
         switch (info.view.type) {
+          case 'dayGridThirty':
           case 'dayGridMonth':
           case 'timeGridWeek':
           case 'timeGridDay':
           case 'listWeek':
           case 'listDay':
-            startStr = dateHelper.formatDate(info.view.currentStart);
+            startStr = dateHelper.formatDate(info.view.type === 'dayGridThirty' ? _fullCalendar.getDate() : info.view.currentStart);
             break;
           default:
             startStr = dateHelper.formatDate(info.event.start);
@@ -152,8 +176,8 @@ function Calendar(opts) {
       },
       eventClick: function (info) {
         var startStr =
-          info.view.type === 'dayGridMonth'
-            ? dateHelper.formatDate(info.view.currentStart)
+          (info.view.type === 'dayGridMonth' || info.view.type === 'dayGridThirty')
+            ? dateHelper.formatDate(info.view.type === 'dayGridThirty' ? _fullCalendar.getDate() : info.view.currentStart)
             : dateHelper.formatDate(info.event.start);
         var redirect =
           _options.returnTo +
@@ -167,7 +191,17 @@ function Calendar(opts) {
       dateClick: dayClick,
       firstDay: _options.firstDay,
       views: {
-        dayGridMonth: { buttonText: _options.monthText, dateIncrement: { days: 30 }, visibleRange: function (d) { var s = new Date(d.getTime()); s.setHours(0, 0, 0, 0); var e = new Date(s.getTime()); e.setDate(e.getDate() + 30); return { start: s, end: e }; } },
+        dayGridThirty: {
+          type: 'dayGrid',
+          buttonText: _options.monthText,
+          visibleRange: function (d) {
+            var s = new Date(d.getTime());
+            s.setHours(0, 0, 0, 0);
+            var e = new Date(s.getTime());
+            e.setDate(e.getDate() + 31);
+            return { start: s, end: e };
+          },
+        },
         timeGridDay: { buttonText: _options.dayText, slotLabelFormat: timeFormat },
         timeGridWeek: { buttonText: _options.weekText, slotLabelFormat: timeFormat },
         listWeek: { buttonText: _options.listText || 'List' },
