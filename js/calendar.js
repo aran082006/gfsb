@@ -109,6 +109,7 @@ function Calendar(opts) {
           },
         },
       },
+      height: 'auto',
       allDaySlot: false,
       weekNumbers: _options.showWeekNumbers,
       initialView: mapLegacyViewToCurrent(_options.view),
@@ -239,15 +240,20 @@ function Calendar(opts) {
 
     _fullCalendar.render();
 
-    // GFSB: room chips next to the original filter; they drive the hidden <select id="calendarFilter">
+    // GFSB: custom dropdown that drives the hidden <select id="calendarFilter">
     (function () {
       var select = $('#calendarFilter');
       if (!select.length) {
         return;
       }
       var colors = ['#00BCF2', '#FC5914', '#FFFF14', '#FF148A'];
-      var bar = $('<div class="gfsb-chips" role="group"></div>');
-      bar.append($('<span class="gfsb-chips-label"></span>').text('Show'));
+      var wrap = $('<div class="gfsb-dd"></div>');
+      var btn = $('<button type="button" class="gfsb-dd-btn" aria-haspopup="listbox" aria-expanded="false"></button>');
+      var btnDot = $('<i class="gfsb-dot"></i>');
+      var btnLabel = $('<span class="gfsb-dd-label"></span>');
+      btn.append(btnDot).append(btnLabel);
+      var list = $('<ul class="gfsb-dd-list" role="listbox"></ul>');
+      var items = [];
       var roomIndex = 0;
       select.find('option').each(function () {
         var opt = $(this);
@@ -255,26 +261,55 @@ function Calendar(opts) {
         if (opt.hasClass('schedule') && value !== 's') {
           return;
         }
-        var chip = $('<button type="button" class="gfsb-chip"></button>');
+        var color = '';
         if (opt.hasClass('resource')) {
-          chip.append($('<i class="gfsb-dot"></i>').css('background', colors[roomIndex % colors.length]));
+          color = colors[roomIndex % colors.length];
           roomIndex++;
         }
-        chip.append(document.createTextNode(opt.text().trim()));
-        chip.attr('data-value', value);
-        chip.on('click', function () {
+        var item = $('<button type="button" class="gfsb-dd-item" role="option"></button>');
+        if (color) {
+          item.append($('<i class="gfsb-dot"></i>').css('background', color));
+        }
+        item.append(document.createTextNode(opt.text().trim()));
+        item.attr('data-value', value).data('color', color);
+        item.on('click', function () {
           select.val(value).trigger('change');
+          close();
         });
-        bar.append(chip);
+        items.push(item);
+        list.append($('<li></li>').append(item));
       });
-      var sync = function () {
-        bar.find('.gfsb-chip').each(function () {
-          $(this).toggleClass('on', $(this).attr('data-value') === String(select.val()));
+      function close() {
+        wrap.removeClass('open');
+        btn.attr('aria-expanded', 'false');
+      }
+      function sync() {
+        var current = String(select.val());
+        $.each(items, function (i, item) {
+          var on = item.attr('data-value') === current;
+          item.toggleClass('on', on);
+          if (on) {
+            btnLabel.text(item.text());
+            var color = item.data('color');
+            btnDot.css('background', color || 'transparent').toggle(!!color);
+          }
         });
-      };
+      }
+      btn.on('click', function (e) {
+        e.stopPropagation();
+        var open = !wrap.hasClass('open');
+        wrap.toggleClass('open', open);
+        btn.attr('aria-expanded', String(open));
+      });
+      $(document).on('click', close).on('keydown', function (e) {
+        if (e.key === 'Escape') {
+          close();
+        }
+      });
       select.on('change', sync);
       sync();
-      $('#filter').append(bar);
+      wrap.append(btn).append(list);
+      $('#filter').append(wrap);
     })();
 
     $('.reservation').each(function (index, value) {
