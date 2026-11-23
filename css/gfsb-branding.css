@@ -270,3 +270,14 @@ table.reservations td.pasttime { background-image: repeating-linear-gradient(135
 .gfsb-dot { display: inline-block; width: 13px; height: 13px; border: 2px solid #080F1A; margin-right: 8px; vertical-align: -1px; }
 table.reservations td.resourcename { background: #fff !important; font-weight: 700; }
 table.reservations td.resourcename a { color: #080F1A !important; text-decoration: none; }
+
+/* calendars: smaller and centred */
+#calendar { max-width: 980px; margin: 18px auto 40px !important; }
+.fc { font-size: 0.85rem; }
+.fc .fc-toolbar-title { font-size: 1.5rem; }
+.fc .fc-daygrid-day-frame { min-height: 84px; }
+.fc .fc-daygrid-day-number { font-size: 12px; padding: 4px 6px; }
+.fc .fc-col-header-cell-cushion { font-size: 0.7rem; padding: 6px 4px; }
+.fc .fc-event { font-size: 11px; padding: 1px 5px; }
+.fc .fc-button { padding: 6px 12px; font-size: 0.75rem; }
+
