@@ -239,6 +239,44 @@ function Calendar(opts) {
 
     _fullCalendar.render();
 
+    // GFSB: room chips next to the original filter; they drive the hidden <select id="calendarFilter">
+    (function () {
+      var select = $('#calendarFilter');
+      if (!select.length) {
+        return;
+      }
+      var colors = ['#00BCF2', '#FC5914', '#FFFF14', '#FF148A'];
+      var bar = $('<div class="gfsb-chips" role="group"></div>');
+      bar.append($('<span class="gfsb-chips-label"></span>').text('Show'));
+      var roomIndex = 0;
+      select.find('option').each(function () {
+        var opt = $(this);
+        var value = opt.val();
+        if (opt.hasClass('schedule') && value !== 's') {
+          return;
+        }
+        var chip = $('<button type="button" class="gfsb-chip"></button>');
+        if (opt.hasClass('resource')) {
+          chip.append($('<i class="gfsb-dot"></i>').css('background', colors[roomIndex % colors.length]));
+          roomIndex++;
+        }
+        chip.append(document.createTextNode(opt.text().trim()));
+        chip.attr('data-value', value);
+        chip.on('click', function () {
+          select.val(value).trigger('change');
+        });
+        bar.append(chip);
+      });
+      var sync = function () {
+        bar.find('.gfsb-chip').each(function () {
+          $(this).toggleClass('on', $(this).attr('data-value') === String(select.val()));
+        });
+      };
+      select.on('change', sync);
+      sync();
+      $('#filter').append(bar);
+    })();
+
     $('.reservation').each(function (index, value) {
       var refNum = $(this).attr('refNum');
       if (!$(value).hasClass('unreservable')) {
