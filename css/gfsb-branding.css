@@ -308,3 +308,8 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 /* calendar filter: only All Reservations and the rooms */
 .select2-results__option[id$="-s1"] { display: none; }
 #showResourceGroups, #resourceGroupsContainer { display: none !important; }
+
+/* calendar: readable today header and disabled Today button */
+.fc .fc-col-header-cell.fc-day-today { background: #00BCF2 !important; }
+.fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion { color: #080F1A; }
+.fc .fc-button-primary:disabled { background: #D9DEE2; border-color: #080F1A; color: #080F1A; opacity: 1; }
