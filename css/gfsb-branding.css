@@ -374,3 +374,14 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 /* cells the size of the design */
 .fc .fc-daygrid-day-frame { min-height: 104px !important; }
 
+/* calendar: one line with the dates, the dropdown, the arrows with Today and Month */
+#filter { display: none !important; }
+.fc .fc-toolbar.fc-header-toolbar { flex-wrap: nowrap; align-items: center; gap: 12px; }
+.fc .fc-toolbar-title { font-size: 1.15rem !important; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.fc .fc-header-toolbar .gfsb-dd { order: 1; margin-left: 0; min-width: 260px; }
+.fc .fc-toolbar-chunk:nth-child(1) { order: 2; }
+.fc .fc-toolbar-chunk:nth-child(3) { order: 3; }
+.gfsb-dd-btn { padding: 9px 14px; }
+.fc .fc-button { padding: 9px 14px; }
+#page-my-calendar .gfsb-dd { display: none !important; }
+
