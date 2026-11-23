@@ -352,3 +352,25 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 .gfsb-chip.on .gfsb-dot { border-color: #fff; }
 #page-my-calendar #filter { display: none; }
 
+/* calendar page header: title left, blue dropdown right */
+#filter { display: flex !important; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px; background: transparent; border: 0; padding: 0; margin: 18px auto; max-width: 1240px; }
+#filter > div:first-child { display: none !important; }
+#filter::before { content: "Bookings"; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.gfsb-dd { position: relative; margin-left: auto; min-width: 320px; }
+.gfsb-dd-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; border: 2px solid #080F1A; border-radius: 0; background: #fff; color: #080F1A; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.gfsb-dd-btn::after { content: ""; margin-left: auto; border: 5px solid transparent; border-top-color: currentColor; border-bottom: 0; }
+.gfsb-dd.open .gfsb-dd-btn { background: #00BCF2; }
+.gfsb-dd.open .gfsb-dd-btn::after { border-top: 0; border-bottom: 5px solid currentColor; }
+.gfsb-dd-list { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 50; margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid #080F1A; border-top: 0; }
+.gfsb-dd.open .gfsb-dd-list { display: block; }
+.gfsb-dd-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; border: 0; border-top: 1px solid #D9DEE2; background: #fff; color: #080F1A; text-align: left; font-weight: 700; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.gfsb-dd-item:hover, .gfsb-dd-item:focus { background: #00BCF2; outline: none; }
+.gfsb-dd-item.on { background: #F3F8FB; box-shadow: inset 4px 0 0 #080F1A; }
+.gfsb-dot { display: inline-block; width: 13px; height: 13px; border: 2px solid #080F1A; flex: 0 0 auto; }
+#page-my-calendar #filter { display: none !important; }
+/* Today button: same colour as the page, with a black border */
+.fc .fc-today-button, .fc .fc-today-button:disabled { background: #f4fbff !important; color: #080F1A !important; border: 2px solid #080F1A !important; opacity: 1 !important; }
+.fc .fc-today-button:not(:disabled):hover { background: #00BCF2 !important; }
+/* cells the size of the design */
+.fc .fc-daygrid-day-frame { min-height: 104px !important; }
+
