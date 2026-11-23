@@ -338,3 +338,6 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 .fc .fc-col-header-cell.fc-day-past .fc-col-header-cell-cushion { color: #fff !important; }
 .fc .fc-timegrid-col.fc-day-past { background: #F3F8FB !important; }
 
+/* calendars: only the month view */
+.fc .fc-timeGridWeek-button, .fc .fc-timeGridDay-button, .fc .fc-listWeek-button { display: none !important; }
+
