@@ -73,10 +73,10 @@ function Calendar(opts) {
       elements.loadingIndicator.addClass('d-none');
     }
 
-    // GFSB: step 31 days in the 30-day view, a week in the week views and a day in the day view
+    // GFSB: step 35 days (five weeks) in the long view, a week in the week views and a day in the day view
     function gfsbStep(direction) {
       var type = _fullCalendar.view.type;
-      var days = type === 'dayGridThirty' ? 31 : type === 'timeGridDay' ? 1 : 7;
+      var days = type === 'dayGridThirty' ? 35 : type === 'timeGridDay' ? 1 : 7;
       var d = new Date(_fullCalendar.getDate().getTime());
       d.setDate(d.getDate() + direction * days);
       return d;
@@ -195,10 +195,13 @@ function Calendar(opts) {
           type: 'dayGrid',
           buttonText: _options.monthText,
           visibleRange: function (d) {
+            // five whole weeks, starting on the first day of the week that contains the chosen day
             var s = new Date(d.getTime());
             s.setHours(0, 0, 0, 0);
+            var firstDay = parseInt(_options.firstDay, 10) || 0;
+            s.setDate(s.getDate() - ((s.getDay() - firstDay + 7) % 7));
             var e = new Date(s.getTime());
-            e.setDate(e.getDate() + 31);
+            e.setDate(e.getDate() + 35);
             return { start: s, end: e };
           },
         },
