@@ -313,3 +313,9 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 .fc .fc-col-header-cell.fc-day-today { background: #00BCF2 !important; }
 .fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion { color: #080F1A; }
 .fc .fc-button-primary:disabled { background: #D9DEE2; border-color: #080F1A; color: #080F1A; opacity: 1; }
+
+/* calendar: top priority fixes for Today and the today header */
+.fc .fc-today-button, .fc .fc-today-button:disabled, .fc .fc-button-primary:disabled { background: #D9DEE2 !important; color: #080F1A !important; border: 2px solid #080F1A !important; opacity: 1 !important; }
+.fc .fc-today-button:not(:disabled):hover { background: #00BCF2 !important; }
+.fc .fc-col-header-cell.fc-day-today { background: #00BCF2 !important; }
+.fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion { color: #080F1A !important; }
