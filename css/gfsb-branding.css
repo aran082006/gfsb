@@ -586,3 +586,38 @@ html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid #08
 .gfsb-rc .resourceDetails .row > * { padding-left: 0; padding-right: 14px; }
 .gfsb-rc .resourceDetails > .col-12 { padding: 0; }
 
+/* Reservation details (read only page) like the design */
+#page-view-reservation { max-width: 980px; margin-left: auto; margin-right: auto; }
+#page-view-reservation::before { content: "Reservation"; display: block; margin: 18px 0 14px; font-size: 2.4rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+#page-view-reservation #reservation-box { border: 2px solid #080F1A !important; border-radius: 0 !important; box-shadow: none !important; background: #fff; }
+#page-view-reservation #reservationFormDiv { padding: 0 !important; }
+#page-view-reservation #reservationFormDiv::before { content: "Details"; display: block; padding: 11px 16px; border-bottom: 2px solid #080F1A; font-size: .95rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+#page-view-reservation #reservationFormDiv > .row { display: grid; grid-template-columns: 1.15fr 1fr; margin: 0; --bs-gutter-x: 0; }
+#page-view-reservation #reservationFormDiv > .row > * { width: 100%; max-width: 100%; padding: 0; margin: 0; }
+#page-view-reservation #reservationDetails { padding: 6px 16px !important; border-right: 1px solid #D9DEE2; }
+#page-view-reservation #reservationDetails .row { margin: 0; display: block; --bs-gutter-x: 0; }
+#page-view-reservation #reservationDetails .row > * { width: 100%; max-width: 100%; padding: 0; }
+#page-view-reservation #reservationDetails > .col-12, #page-view-reservation #reservationDetails > .row > .col-md-6 { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; padding: 11px 0; border-bottom: 1px solid #D9DEE2; align-items: baseline; font-size: 15px; }
+#page-view-reservation #reservationDetails > .col-12:last-child { border-bottom: 0; }
+#page-view-reservation #reservationDetails .float-start { float: none; display: contents; }
+#page-view-reservation #reservationDetails .float-end { display: none; }
+#page-view-reservation #reservationDetails .fw-bold { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 500 !important; letter-spacing: .1em; text-transform: uppercase; color: #080F1A; margin: 0; }
+#page-view-reservation #reservationDetails .form-group { display: contents; }
+#page-view-reservation .no-data { color: #4A5560; }
+#page-view-reservation #reservationParticipation { padding: 16px; }
+#page-view-reservation #reservationParticipation .alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 14px; margin: 0 0 18px; border: 2px solid #080F1A; border-radius: 0; background: #D4F3FD; color: #080F1A; font-size: 14px; }
+#page-view-reservation #reservationParticipation .btn-info { border: 2px solid #080F1A; border-radius: 0; background: #080F1A; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+#page-view-reservation #reservationParticipation .btn-info:hover { background: #26323F; color: #fff; }
+#page-view-reservation #ro-participantList .fw-bold, #page-view-reservation #ro-inviteeList .fw-bold { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 500 !important; letter-spacing: .1em; text-transform: uppercase; margin: 14px 0 6px; }
+#page-view-reservation #reservationFormDiv > .row > .same-height:has(> #custom-attributes-placeholder:empty) { display: none; }
+#page-view-reservation #reservationFormDiv > .row > .buttons { grid-column: 1 / -1; padding: 14px 16px; border-top: 2px solid #080F1A; background: #F3F8FB; }
+#page-view-reservation .buttons .float-end { float: none !important; display: flex; flex-wrap: wrap; gap: 10px; }
+#page-view-reservation .buttons .btn { padding: 10px 16px; border: 2px solid #080F1A; border-radius: 0; background: #fff; color: #080F1A; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+#page-view-reservation .buttons .btn:hover { background: #080F1A; color: #fff; }
+#page-view-reservation .buttons .float-end > :first-child { background: #080F1A; color: #fff; order: -1; }
+@media (max-width: 860px) { #page-view-reservation #reservationFormDiv > .row { grid-template-columns: 1fr; } #page-view-reservation #reservationDetails { border-right: 0; border-bottom: 1px solid #D9DEE2; } }
+/* quick look: the small card that appears when you hold the mouse over a reservation */
+.respopup-tooltip { --bs-tooltip-bg: #fff; --bs-tooltip-color: #080F1A; --bs-tooltip-opacity: 1; }
+.respopup-tooltip .tooltip-inner { max-width: 340px; padding: 12px 14px; border: 2px solid #080F1A; border-radius: 0; background: #fff; color: #080F1A; box-shadow: 4px 4px 0 #080F1A; text-align: left; font-size: 13px; line-height: 1.45; }
+.respopup-tooltip .tooltip-arrow { display: none; }
+
