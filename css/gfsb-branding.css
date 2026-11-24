@@ -445,4 +445,27 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 #form-reservation label.fw-bold { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4A5560; }
 #form-reservation .reservationButtons { padding: 4px 0 40px; }
 #form-reservation .reservationButtons .float-sm-end { float: none !important; display: flex; gap: 12px; }
-
+/* new reservation form, closer to the design: label on the left, field on the right */
+#form-reservation .reservationHeader::before { content: none !important; display: none !important; }
+#form-reservation > .d-flex.border-bottom { border-bottom: 0 !important; margin: 18px 0 14px !important; }
+#form-reservation .reservationHeader h3 { font-size: 2.4rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+#form-reservation > .row.gx-2::before { content: "Booking"; order: -1; display: block; padding: 11px 16px; border-bottom: 2px solid #080F1A; font-size: .95rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+#form-reservation > .row.gx-2 > * { padding: 14px 16px !important; }
+#form-reservation #reservation-resources { order: 1; display: grid; grid-template-columns: 170px 1fr; column-gap: 20px; align-items: center; }
+#form-reservation #reservation-resources .d-inline-block { justify-self: start; }
+#form-reservation > .row.gx-2 > .form-group:nth-child(3), #form-reservation > .row.gx-2 > .form-group:nth-child(7) { border-top: 2px solid #080F1A !important; background: #F3F8FB; }
+#form-reservation > .row.gx-2 > .form-group:nth-child(7) { border-bottom: 0 !important; }
+#form-reservation .reservationTitle > .form-group, #form-reservation .reservationDescription > .form-group, #form-reservation > .row.gx-2 > .form-group:nth-child(2) { display: grid; grid-template-columns: 170px 1fr; column-gap: 20px; align-items: start; }
+#form-reservation .reservationTitle > .form-group > :not(label), #form-reservation .reservationDescription > .form-group > :not(label), #form-reservation > .row.gx-2 > .form-group:nth-child(2) > :not(label) { grid-column: 2; }
+#form-reservation .reservationTitle > .form-group > label, #form-reservation .reservationDescription > .form-group > label, #form-reservation > .row.gx-2 > .form-group:nth-child(2) > label { grid-column: 1; grid-row: 1; padding-top: 12px; }
+#form-reservation > .row.gx-2 > .form-group:nth-child(2) { align-items: center; }
+#form-reservation > .row.gx-2 > .form-group:nth-child(2) > label { padding-top: 0; }
+#form-reservation .reservationDates > .d-flex.flex-wrap { flex-direction: column; align-items: stretch !important; }
+#form-reservation .reservationDates .form-group.d-flex { padding: 8px 0; margin: 0 !important; }
+#form-reservation .reservationDates label.reservationDate, #form-reservation #repeatDiv label.fw-bold { width: 190px; flex: none; margin: 0; padding: 0 !important; text-align: left !important; }
+#form-reservation .reservationDates .form-group.d-flex .flatpickr-wrapper { margin-right: 10px; }
+#form-reservation .reservationLength, #form-reservation .reservationDates .d-flex.ms-5 { margin-left: 190px !important; padding: 4px 0; }
+#form-reservation .reservationDates > .pt-2 { border-top: 1px solid #D9DEE2; margin-top: 8px; padding-top: 14px !important; }
+#form-reservation label.fw-bold { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #080F1A; }
+#form-reservation .form-control, #form-reservation .form-select { min-height: 44px; font-size: 15px; border: 2px solid #080F1A; border-radius: 0; }
+#form-reservation .reservationButtons { padding: 4px 0 44px; }
