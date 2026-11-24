@@ -392,3 +392,32 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 /* Schedule menu: only Bookings, My Calendar and Find a Time */
 #navResourceCalendar, #navScheduleDropdown li:has(a[href*="search-reservations"]) { display: none !important; }
 
+/* calendar design A: black weekdays, clean cells, soft labels with a coloured bar */
+.fc .fc-scrollgrid { border: 2px solid #080F1A !important; }
+.fc .fc-scrollgrid td, .fc .fc-scrollgrid th { border-color: #D9DEE2 !important; border-width: 1px !important; }
+.fc th.fc-col-header-cell { background: #080F1A !important; border-color: #3A4652 !important; }
+.fc th.fc-col-header-cell .fc-col-header-cell-cushion { color: #fff !important; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 10px 12px; }
+.fc td.fc-daygrid-day { background: #fff !important; }
+.fc td.fc-daygrid-day.fc-day-past { background: #F3F8FB !important; }
+.fc td.fc-daygrid-day.fc-day-today { background: #fff !important; }
+.fc .fc-daygrid-day-top { flex-direction: row; }
+.fc .fc-daygrid-day-number { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; margin: 8px 0 2px 8px; padding: 0 5px !important; font-size: 14px; font-weight: 700; color: #080F1A !important; text-decoration: none; }
+.fc .fc-day-past .fc-daygrid-day-number { color: #98A2AB !important; }
+.fc .fc-day-today .fc-daygrid-day-number { background: #080F1A; color: #fff !important; }
+.fc a.fc-daygrid-event { background: color-mix(in srgb, var(--gfsb-rc, #00BCF2) 20%, #fff) !important; border: 0 !important; border-left: 5px solid var(--gfsb-rc, #00BCF2) !important; border-radius: 0 !important; margin: 4px 6px 0 !important; padding: 3px 6px !important; font-size: 11.5px; font-weight: 500; color: #080F1A !important; text-decoration: none; }
+.fc a.fc-daygrid-event * { color: #080F1A !important; }
+.fc a.fc-daygrid-event .fc-event-time { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 700; }
+.fc a.fc-daygrid-event .fc-daygrid-event-dot { display: none; }
+.fc .fc-day-past a.fc-daygrid-event { opacity: .6; }
+/* agenda (list) view in My Calendar */
+.fc .fc-list { border: 2px solid #080F1A !important; }
+.fc .fc-list-day-cushion { background: #F3F8FB !important; padding: 10px 16px; }
+.fc .fc-list-day.fc-day-today .fc-list-day-cushion { background: #00BCF2 !important; }
+.fc .fc-list-day-text, .fc .fc-list-day-side-text { color: #080F1A !important; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; font-size: 12.5px; }
+.fc .fc-list-event td { background: #fff !important; border-color: #D9DEE2 !important; color: #080F1A !important; padding: 12px 14px; }
+.fc .fc-list-event td:first-child { border-left: 10px solid var(--gfsb-rc, #00BCF2) !important; }
+.fc .fc-list-event:hover td { background: color-mix(in srgb, var(--gfsb-rc, #00BCF2) 15%, #fff) !important; }
+.fc .fc-list-event-dot { border-color: var(--gfsb-rc, #00BCF2) !important; }
+.fc .fc-list-event-time { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+.fc .fc-list-event-title a { color: #080F1A !important; font-weight: 700; text-decoration: none; }
+.fc .fc-list-empty { background: #fff; color: #4A5560; }
