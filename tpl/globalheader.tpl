@@ -562,3 +562,118 @@
 </script>
 {/literal}
 
+{literal}
+<script>
+(function () {
+  function build() {
+    var page = document.querySelector('.page-search-availability');
+    var form = document.getElementById('searchForm');
+    if (!page || !form || form.classList.contains('gfsb-built')) { return; }
+    var top = form.querySelector(':scope > .row.gy-2.mb-2');
+    var any = document.getElementById('anyResource');
+    var select = document.getElementById('resourceGroups');
+    if (!top || !any || !select || top.children.length < 5) { return; }
+    var colAny = top.children[0], colRes = top.children[1], colHours = top.children[2], colMin = top.children[3], colSpec = top.children[4];
+    var kids = Array.prototype.slice.call(form.children);
+    var quick = kids[1], repeat = kids[2], more = kids[3];
+
+    function row(label, nodes, cls) {
+      var r = document.createElement('div');
+      r.className = 'gfsb-fg' + (cls ? ' ' + cls : '');
+      var l = document.createElement('span');
+      l.className = 'gfsb-lbl';
+      l.textContent = label;
+      var c = document.createElement('div');
+      c.className = 'gfsb-ctl';
+      nodes.forEach(function (n) { c.appendChild(n); });
+      r.appendChild(l);
+      r.appendChild(c);
+      return r;
+    }
+
+    // room dropdown: "Any room" or one room
+    var colors = ['#00BCF2', '#FC5914', '#FFFF14', '#FF148A'];
+    var wrap = document.createElement('div');
+    wrap.className = 'gfsb-dd gfsb-dd-wide';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gfsb-dd-btn';
+    var dot = document.createElement('i');
+    dot.className = 'gfsb-dot';
+    var label = document.createElement('span');
+    btn.appendChild(dot);
+    btn.appendChild(label);
+    var list = document.createElement('ul');
+    list.className = 'gfsb-dd-list';
+    var items = [];
+    function close() { wrap.classList.remove('open'); }
+    function sync() {
+      var chosen = any.checked ? '' : String((window.jQuery(select).val() || [])[0] || '');
+      items.forEach(function (it) {
+        var on = it.value === chosen;
+        it.el.classList.toggle('on', on);
+        if (on) {
+          label.textContent = it.name;
+          dot.style.background = it.color || 'transparent';
+          dot.style.display = it.color ? 'inline-block' : 'none';
+        }
+      });
+    }
+    function add(value, name, color) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gfsb-dd-item';
+      if (color) {
+        var d = document.createElement('i');
+        d.className = 'gfsb-dot';
+        d.style.background = color;
+        b.appendChild(d);
+      }
+      b.appendChild(document.createTextNode(name));
+      b.addEventListener('click', function () {
+        var $ = window.jQuery;
+        // LibreBooking listens to the click on "Any Resource" (it enables or disables the room list)
+        if (value === '') {
+          $(select).val([]).trigger('change');
+          if (!any.checked) { any.click(); }
+        } else {
+          if (any.checked) { any.click(); }
+          $(select).val([value]).trigger('change');
+        }
+        close();
+        sync();
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+      items.push({ value: value, name: name, color: color, el: b });
+    }
+    add('', 'Any room', '');
+    Array.prototype.forEach.call(select.options, function (o, i) { add(o.value, o.textContent.trim(), colors[i % colors.length]); });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('open'); });
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
+    wrap.appendChild(btn);
+    wrap.appendChild(list);
+    top.classList.add('gfsb-hide');
+
+    var rows = [
+      row('Room', [wrap]),
+      row('Length', [colHours, colMin], 'gfsb-len'),
+      row('When', [quick]),
+      row('Time of day', [colSpec]),
+      row('Repeat', [repeat])
+    ];
+    rows.forEach(function (r) { form.insertBefore(r, more); });
+    sync();
+    form.classList.add('gfsb-built');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+})();
+</script>
+{/literal}
+
