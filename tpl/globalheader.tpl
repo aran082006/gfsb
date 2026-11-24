@@ -444,3 +444,60 @@
     {/if}
 
 <div id="main" class="container-fluid my-3" role="main">
+
+{literal}
+<script>
+(function () {
+  function build() {
+    var form = document.getElementById('form-reservation');
+    if (!form) { return; }
+    var row = form.querySelector(':scope > .row.gx-2');
+    if (!row || row.classList.contains('gfsb-built')) { return; }
+    var kids = Array.prototype.slice.call(row.children);
+    var res = row.querySelector(':scope > #reservation-resources');
+    var dates = row.querySelector(':scope > .reservationDates');
+    var title = row.querySelector(':scope > .reservationTitle');
+    var desc = row.querySelector(':scope > .reservationDescription');
+    var groups = kids.filter(function (k) { return k.classList.contains('form-group'); });
+    var owner = groups[0];
+    var part = groups[1];
+    var inv = groups[groups.length - 1];
+    var acc = row.querySelector(':scope > .form-group > .accessoriesDiv');
+    if (!res || !dates || !title || !desc || !owner || !part || !inv || part === inv) { return; }
+
+    var card = document.createElement('div');
+    card.className = 'gfsb-card';
+    var head = document.createElement('div');
+    head.className = 'gfsb-card-h';
+    head.textContent = 'Booking';
+    owner.classList.add('gfsb-owner');
+    [head, res, dates, title, desc, owner].forEach(function (el) { card.appendChild(el); });
+
+    var box = document.createElement('div');
+    box.className = 'gfsb-acc';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gfsb-acc-btn';
+    btn.textContent = 'Participants';
+    var body = document.createElement('div');
+    body.className = 'gfsb-acc-body';
+    body.appendChild(part);
+    body.appendChild(inv);
+    box.appendChild(btn);
+    box.appendChild(body);
+    btn.addEventListener('click', function () { box.classList.toggle('open'); });
+
+    row.insertBefore(card, row.firstChild);
+    row.insertBefore(box, card.nextSibling);
+    if (acc && acc.parentElement) { acc.parentElement.style.display = 'none'; }
+    row.classList.add('gfsb-built');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', build);
+  } else {
+    build();
+  }
+})();
+</script>
+{/literal}
+
