@@ -547,19 +547,7 @@ function Calendar(opts) {
     if (info.view.type.indexOf('timeGrid') === 0) {
       handleTimeClick();
     } else {
-      dayDialog.removeClass('d-none');
-      // Hide the create button only when the filter is exactly the schedule root option
-      var calendarFilterVal = $('#calendarFilter').val();
-      if (calendarFilterVal === 's') {
-        $('#dayDialogCreate').hide();
-      } else {
-        $('#dayDialogCreate').show();
-      }
-      dayDialog.position({
-        my: 'left bottom',
-        at: 'left top',
-        of: info.jsEvent,
-      });
+      openNewReservation();
     }
   };
 
@@ -595,8 +583,14 @@ function Calendar(opts) {
     var end = new Date(dateVar.getTime() + 30 * 60000);
     var start = dateHelper.formatDate(dateVar);
 
+    // GFSB: with "All reservations" no room is chosen yet: start with the first room (it can be changed in the form)
+    var reservationUrl = _options.reservationUrl;
+    var firstRoom = $('#calendarFilter option.resource').first().val();
+    if (firstRoom && /([?&])rid=(&|$)/.test(reservationUrl)) {
+      reservationUrl = reservationUrl.replace(/([?&])rid=(&|$)/, '$1rid=' + firstRoom.replace('r', '') + '$2');
+    }
     var url =
-      _options.reservationUrl +
+      reservationUrl +
       '&sd=' +
       getUrlFormattedDate(dateVar) +
       '&ed=' +
