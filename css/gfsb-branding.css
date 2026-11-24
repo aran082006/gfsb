@@ -425,3 +425,24 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 /* Agenda: coloured bar (box-shadow instead of a border, which tables hide) */
 .fc .fc-list-event td:first-child { border-left: 0 !important; box-shadow: inset 10px 0 0 var(--gfsb-rc, #00BCF2); }
 
+/* new reservation form, like the design: one block, fields in order */
+#form-reservation { max-width: 980px; margin-left: auto; margin-right: auto; }
+#form-reservation .buttonsEdit { display: none; }
+#form-reservation > .d-flex.border-bottom { border-bottom: 0 !important; margin: 18px 0 10px !important; }
+#form-reservation .reservationHeader h3 { font-size: 2.2rem; font-weight: 700; letter-spacing: -.02em; }
+#form-reservation .reservationHeader::before { content: "Tell us about it"; display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4A5560; margin-bottom: 6px; }
+#form-reservation > .row.gx-2 { display: flex; flex-direction: column; flex-wrap: nowrap; border: 2px solid #080F1A; background: #fff; margin: 0 0 22px; --bs-gutter-x: 0; }
+#form-reservation > .row.gx-2 > * { width: 100% !important; max-width: 100% !important; flex: none !important; padding: 18px 22px !important; border-bottom: 1px solid #D9DEE2 !important; margin: 0 !important; }
+#form-reservation > .row.gx-2 > :last-child { border-bottom: 0 !important; }
+#form-reservation #reservation-resources { order: 1; }
+#form-reservation .reservationDates { order: 2; }
+#form-reservation .reservationTitle { order: 3; }
+#form-reservation .reservationDescription { order: 4; }
+#form-reservation > .row.gx-2 > .form-group:nth-child(2) { order: 5; }
+#form-reservation > .row.gx-2 > .form-group:nth-child(3) { order: 6; }
+#form-reservation > .row.gx-2 > .form-group:nth-child(7) { order: 7; }
+#form-reservation > .row.gx-2 > .form-group:has(.accessoriesDiv) { display: none !important; }
+#form-reservation label.fw-bold { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4A5560; }
+#form-reservation .reservationButtons { padding: 4px 0 40px; }
+#form-reservation .reservationButtons .float-sm-end { float: none !important; display: flex; gap: 12px; }
+
