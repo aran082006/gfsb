@@ -76,7 +76,7 @@ function Calendar(opts) {
     // GFSB: step 35 days (five weeks) in the long view, a week in the week views and a day in the day view
     function gfsbStep(direction) {
       var type = _fullCalendar.view.type;
-      var days = type === 'dayGridThirty' ? 35 : type === 'timeGridDay' ? 1 : 7;
+      var days = (type === 'dayGridThirty' || type === 'gfsbAgenda') ? 35 : type === 'timeGridDay' ? 1 : 7;
       var d = new Date(_fullCalendar.getDate().getTime());
       d.setDate(d.getDate() + direction * days);
       return d;
@@ -90,7 +90,7 @@ function Calendar(opts) {
       headerToolbar: {
         left: 'prev30,next30,today',
         center: 'title',
-        right: 'dayGridThirty,timeGridWeek,timeGridDay,listWeek',
+        right: (document.getElementById('page-my-calendar') || /my-calendar/.test(window.location.pathname)) ? 'dayGridThirty,gfsbAgenda' : 'dayGridThirty',
       },
       buttonText: {
         today: _options.todayText,
@@ -157,22 +157,11 @@ function Calendar(opts) {
           styleTargets.push(innerAnchor);
         }
 
+        // GFSB: the room colour goes to a CSS variable; the stylesheet draws the soft label with a coloured bar
         if (eventBackgroundColor) {
           styleTargets.forEach(function (target) {
-            target.style.setProperty('background-color', eventBackgroundColor);
-            target.style.setProperty('border-color', eventBackgroundColor);
+            target.style.setProperty('--gfsb-rc', eventBackgroundColor);
           });
-        }
-        if (eventTextColor) {
-          styleTargets.forEach(function (target) {
-            target.style.setProperty('color', eventTextColor);
-          });
-
-          info.el
-            .querySelectorAll('.fc-event-main, .fc-event-title, .fc-event-time, .fc-list-event-title a')
-            .forEach(function (el) {
-              el.style.setProperty('color', eventTextColor, 'important');
-            });
         }
       },
       eventClick: function (info) {
@@ -201,6 +190,18 @@ function Calendar(opts) {
             s.setHours(0, 0, 0, 0);
             var firstDay = parseInt(_options.firstDay, 10) || 0;
             s.setDate(s.getDate() - ((s.getDay() - firstDay + 7) % 7));
+            var e = new Date(s.getTime());
+            e.setDate(e.getDate() + 35);
+            return { start: s, end: e };
+          },
+        },
+        gfsbAgenda: {
+          type: 'list',
+          buttonText: 'Agenda',
+          visibleRange: function (d) {
+            // from the chosen day, five weeks ahead
+            var s = new Date(d.getTime());
+            s.setHours(0, 0, 0, 0);
             var e = new Date(s.getTime());
             e.setDate(e.getDate() + 35);
             return { start: s, end: e };
