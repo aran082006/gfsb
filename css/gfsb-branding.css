@@ -421,3 +421,7 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 .fc .fc-list-event-time { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
 .fc .fc-list-event-title a { color: #080F1A !important; font-weight: 700; text-decoration: none; }
 .fc .fc-list-empty { background: #fff; color: #4A5560; }
+
+/* Agenda: coloured bar (box-shadow instead of a border, which tables hide) */
+.fc .fc-list-event td:first-child { border-left: 0 !important; box-shadow: inset 10px 0 0 var(--gfsb-rc, #00BCF2); }
+
