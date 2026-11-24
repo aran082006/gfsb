@@ -389,3 +389,6 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 #page-my-calendar .fc .fc-timeGridWeek-button, #page-my-calendar .fc .fc-timeGridDay-button { display: inline-block !important; }
 #page-my-calendar .gfsb-dd { display: block !important; }
 
+/* Schedule menu: only Bookings, My Calendar and Find a Time */
+#navResourceCalendar, #navScheduleDropdown li:has(a[href*="search-reservations"]) { display: none !important; }
+
