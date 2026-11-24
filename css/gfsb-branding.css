@@ -545,3 +545,44 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 #availability-results .opening .card-body.dates { padding: 11px 12px !important; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
 .gfsb-ctl > .gfsb-dd { flex: 1 1 100% !important; width: 100% !important; }
 
+/* Resources page like the design: one card per room, no filters, no export */
+html.gfsb-rcpage #page-manage-resources h1.float-start { font-weight: 700; letter-spacing: -.02em; }
+html.gfsb-rcpage #page-manage-resources > .accordion, html.gfsb-rcpage #filter-resources-panel { display: none !important; }
+html.gfsb-rcpage #page-manage-resources .dt-buttons, html.gfsb-rcpage #page-manage-resources .dt-info, html.gfsb-rcpage #page-manage-resources .dt-length { display: none !important; }
+html.gfsb-rcpage #page-manage-resources .dt-container > .d-flex { display: none !important; }
+html.gfsb-rcpage #page-manage-resources #list-resources-panel { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+html.gfsb-rcpage #page-manage-resources #resourceList { padding: 0 !important; }
+.gfsb-rc-intro { max-width: 62ch; font-size: 16px; line-height: 1.5; margin: 0 0 14px; }
+.gfsb-rc-steps { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; padding: 0; margin: 0 0 24px; font-weight: 700; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
+.gfsb-rc-steps li { display: flex; align-items: center; gap: 8px; }
+.gfsb-rc-steps b { display: inline-grid; place-items: center; width: 24px; height: 24px; background: #080F1A; color: #fff; font-family: ui-monospace, Menlo, Consolas, monospace; }
+html.gfsb-rcpage #resourcesTable tbody { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+html.gfsb-rcpage #resourcesTable tbody tr { display: block; }
+html.gfsb-rcpage #resourcesTable tbody td { display: block; padding: 0 !important; border: 0 !important; }
+html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid #080F1A !important; border-radius: 0 !important; box-shadow: none !important; background: #fff; margin: 0 !important; height: 100%; display: flex; flex-direction: column; }
+.gfsb-rc .accordion-header { margin: 0; }
+.gfsb-rc .accordion-button { pointer-events: none; background: var(--gfsb-rc, #00BCF2) !important; color: #080F1A !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 2px solid #080F1A; padding: 11px 16px; font-size: .95rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.gfsb-rc .accordion-button::after { display: none; }
+.gfsb-rc .accordion-collapse.collapse { display: block !important; height: auto !important; flex: 1; }
+.gfsb-rc .resourceDetails { display: block; margin: 0; padding: 16px !important; }
+.gfsb-rc .resourceDetails > div { width: 100%; max-width: 100%; padding: 0; }
+.gfsb-rc .resourceImage, .gfsb-rc .title, .gfsb-rc .gfsb-off, .gfsb-rc .customAttributes { display: none !important; }
+.gfsb-rc .resourceDetails .col-sm-9 { width: 100%; flex: 0 0 100%; padding: 0; }
+.gfsb-rc .resourceDetails > .col-12.col-sm-5 { margin-bottom: 14px; }
+.gfsb-rc .resourceDetails > .col-12.col-sm-7 > .row > .col-sm-6.mt-4, .gfsb-rc .resourceDetails > .col-12.col-sm-7 > .row > .col-12.mt-2 { display: none; }
+.gfsb-rc label.inline, .gfsb-rc .fs-6.fw-bold { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px !important; font-weight: 500 !important; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; color: #080F1A; }
+.gfsb-rc .resourceDetails span, .gfsb-rc .resourceDetails .durationPlaceHolder, .gfsb-rc .resourceDetails .capacityPlaceHolder, .gfsb-rc .resourceDetails .accessPlaceHolder { font-size: 14px; line-height: 1.4; }
+.gfsb-rc-f { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 16px; border-top: 1px solid #D9DEE2; }
+.gfsb-rc-btn { display: inline-flex; align-items: center; padding: 8px 12px; border: 2px solid #080F1A; background: #fff; color: #080F1A; font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.gfsb-rc-btn:hover { background: #080F1A; color: #fff; }
+.gfsb-rc-btn.dark { background: #080F1A; color: #fff; }
+.gfsb-rc-btn.dark:hover { background: #26323F; }
+@media (max-width: 860px) { html.gfsb-rcpage #resourcesTable tbody { grid-template-columns: 1fr; } }
+.gfsb-rc-btn { text-decoration: none !important; }
+.gfsb-rc-btn.dark, .gfsb-rc-btn.dark:visited { color: #fff !important; }
+.gfsb-rc-btn:not(.dark) { color: #080F1A !important; }
+.gfsb-rc-btn:not(.dark):hover { color: #fff !important; }
+.gfsb-rc .resourceDetails .row { margin: 0; --bs-gutter-x: 0; }
+.gfsb-rc .resourceDetails .row > * { padding-left: 0; padding-right: 14px; }
+.gfsb-rc .resourceDetails > .col-12 { padding: 0; }
+
