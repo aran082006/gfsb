@@ -509,3 +509,39 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 #reservation-resources .gfsb-dd { margin: 0; width: 100%; min-width: 0; }
 #reservation-resources .gfsb-dd-btn { padding: 12px 14px; min-height: 44px; }
 
+/* Find a Time like the design: one card, one row per question, available times as cards */
+.page-search-availability > .card { border: 2px solid #080F1A; border-radius: 0; box-shadow: none !important; background: #fff; }
+.page-search-availability > .card > .card-body { padding: 0; }
+.page-search-availability h1.border-bottom { font-size: 0 !important; text-align: left !important; margin: 0 !important; padding: 0 !important; border-bottom: 2px solid #080F1A !important; }
+.page-search-availability h1.border-bottom::after { content: "Search"; display: block; padding: 11px 16px; font-size: .95rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.page-search-availability .gfsb-hide { display: none !important; }
+.page-search-availability #searchForm { padding: 0; }
+.gfsb-fg { display: grid; grid-template-columns: 170px 1fr; gap: 8px 20px; padding: 14px 16px; border-bottom: 1px solid #D9DEE2; align-items: start; }
+.gfsb-lbl { padding-top: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+.gfsb-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-width: 0; }
+.gfsb-ctl > .form-group, .gfsb-ctl > div { width: auto !important; max-width: none !important; flex: 0 0 auto; padding: 0 !important; margin: 0 !important; }
+.gfsb-dd.gfsb-dd-wide { margin: 0; width: 100%; min-width: 0; }
+.gfsb-dd-wide .gfsb-dd-btn { padding: 12px 14px; min-height: 44px; }
+.page-search-availability .form-control, .page-search-availability .form-select { min-height: 44px; font-size: 15px; border: 2px solid #080F1A; border-radius: 0; }
+.page-search-availability .input-group-text { border: 2px solid #080F1A; border-left: 0; border-radius: 0; background: #F3F8FB; color: #4A5560; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.page-search-availability .gfsb-len .form-control { max-width: 110px; }
+.page-search-availability .btn-group-sm .btn { border: 2px solid #080F1A; border-radius: 0; background: #fff; color: #080F1A; font-weight: 700; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; padding: 11px 14px; margin-left: -2px; }
+.page-search-availability .btn-check:checked + .btn { background: #080F1A; color: #fff; border-color: #080F1A; }
+.page-search-availability .btn-group-sm .btn:hover { background: #00BCF2; color: #080F1A; }
+.page-search-availability .btn-check:checked + .btn:hover { background: #26323F; color: #fff; }
+.gfsb-fg .fw-bold { display: none; }
+.page-search-availability #searchForm > .form-group.mb-2:not(.gfsb-fg) { padding: 14px 16px 4px; margin: 0 !important; }
+.page-search-availability #advancedSearchOptions { padding: 0 16px; }
+.page-search-availability #searchForm > .d-grid { padding: 14px 16px 18px; display: block !important; }
+.page-search-availability #searchForm > .d-grid .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; padding: 12px 22px; border: 2px solid #080F1A; border-radius: 0; background: #080F1A; color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.page-search-availability #searchForm > .d-grid .btn:hover { background: #26323F; }
+/* results */
+#availability-results > .card { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+#availability-results > .card::before { content: "Available times"; display: block; padding: 0 0 8px; border-bottom: 2px solid #080F1A; font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 18px; }
+#availability-results .card-body.py-4 { padding: 0 !important; }
+#availability-results .opening.card { border: 2px solid #080F1A; border-radius: 0; box-shadow: none; transition: box-shadow .12s, transform .12s; }
+#availability-results .opening.card:hover { box-shadow: 4px 4px 0 #080F1A; transform: translate(-2px, -2px); }
+#availability-results .opening .card-header { border-radius: 0; border: 0; border-bottom: 2px solid #080F1A; padding: 9px 12px; font-size: 12.5px !important; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #080F1A !important; }
+#availability-results .opening .card-body.dates { padding: 11px 12px !important; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+.gfsb-ctl > .gfsb-dd { flex: 1 1 100% !important; width: 100% !important; }
+
