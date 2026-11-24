@@ -503,3 +503,9 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 #form-reservation .reservationButtons .btn-outline-secondary { background: #fff; color: #080F1A; }
 #form-reservation .reservationButtons .btn .bi { display: none; }
 .gfsb-card > *, .gfsb-acc-body > * { order: 0 !important; }
+
+/* reservation form: room dropdown instead of the "Change" dialog */
+#reservation-resources #btnAddResources, #reservation-resources > .d-inline-block { display: none !important; }
+#reservation-resources .gfsb-dd { margin: 0; width: 100%; min-width: 0; }
+#reservation-resources .gfsb-dd-btn { padding: 12px 14px; min-height: 44px; }
+
