@@ -385,3 +385,7 @@ table.reservations td.resourcename a { color: #080F1A !important; text-decoratio
 .fc .fc-button { padding: 9px 14px; }
 #page-my-calendar .gfsb-dd { display: none !important; }
 
+/* My Calendar: Month, Week and Day, and the filter */
+#page-my-calendar .fc .fc-timeGridWeek-button, #page-my-calendar .fc .fc-timeGridDay-button { display: inline-block !important; }
+#page-my-calendar .gfsb-dd { display: block !important; }
+
