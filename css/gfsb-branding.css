@@ -621,3 +621,14 @@ html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid #08
 .respopup-tooltip .tooltip-inner { max-width: 340px; padding: 12px 14px; border: 2px solid #080F1A; border-radius: 0; background: #fff; color: #080F1A; box-shadow: 4px 4px 0 #080F1A; text-align: left; font-size: 13px; line-height: 1.45; }
 .respopup-tooltip .tooltip-arrow { display: none; }
 
+/* dashboard room cards: undo the clash with the reservation form rules and colour each band by room */
+.gfsb-cards .gfsb-card > .gfsb-card-band { padding: 0 !important; border-bottom: 2px solid #080F1A !important; }
+.gfsb-cards .gfsb-card > .gfsb-card-body { padding: 16px 18px 18px !important; border-bottom: 0 !important; }
+.gfsb-cards .gfsb-card > .gfsb-band-1 { background: #00BCF2 !important; }
+.gfsb-cards .gfsb-card > .gfsb-band-2 { background: #FC5914 !important; }
+.gfsb-cards .gfsb-card > .gfsb-band-3 { background: #FFFF14 !important; }
+.gfsb-cards .gfsb-card > .gfsb-band-4 { background: #FF148A !important; }
+.gfsb-cards .gfsb-card:has(a[resource-id="1"]) > .gfsb-card-band { background: #00BCF2 !important; }
+.gfsb-cards .gfsb-card:has(a[resource-id="2"]) > .gfsb-card-band { background: #FC5914 !important; }
+.gfsb-cards .gfsb-card:has(a[resource-id="3"]) > .gfsb-card-band { background: #FFFF14 !important; }
+.gfsb-cards .gfsb-card:has(a[resource-id="4"]) > .gfsb-card-band { background: #FF148A !important; }
