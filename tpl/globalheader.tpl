@@ -668,3 +668,82 @@
 </script>
 {/literal}
 
+{literal}
+<script>
+(function () {
+  // only on the Resources page (view_resources.php); the class lets the CSS apply from the first moment
+  if (!/view_resources/.test(window.location.pathname)) { return; }
+  document.documentElement.classList.add('gfsb-rcpage');
+  var KEEP = { 'Location': 'Where' };
+  function build() {
+    var page = document.getElementById('page-manage-resources');
+    var items = document.querySelectorAll('#resourcesTable tbody .accordion-item');
+    if (!page || !items.length) { return false; }
+    if (!page.querySelector('.gfsb-rc-intro')) {
+      var head = page.querySelector('.clearfix.border-bottom');
+      var intro = document.createElement('p');
+      intro.className = 'gfsb-rc-intro';
+      intro.textContent = 'Resources are the rooms you can book. Look here to see what each room is like (how many people fit, where it is and its rules) before you book it.';
+      var steps = document.createElement('ol');
+      steps.className = 'gfsb-rc-steps';
+      ['Look at the room', 'Check when it is free', 'Book it'].forEach(function (t, i) {
+        var li = document.createElement('li');
+        var b = document.createElement('b');
+        b.textContent = String(i + 1);
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(' ' + t));
+        steps.appendChild(li);
+      });
+      head.parentNode.insertBefore(intro, head.nextSibling);
+      head.parentNode.insertBefore(steps, intro.nextSibling);
+    }
+    Array.prototype.forEach.call(items, function (item) {
+      if (item.classList.contains('gfsb-rc')) { return; }
+      item.classList.add('gfsb-rc');
+      var sw = item.querySelector('.resourceImage [style*="background-color"]');
+      var color = sw ? sw.style.backgroundColor : '';
+      if (color) { item.style.setProperty('--gfsb-rc', color); }
+      // keep only the useful fields of the left column
+      Array.prototype.forEach.call(item.querySelectorAll('.resourceDetails > div:first-child .col-sm-9 > div'), function (row) {
+        var label = row.querySelector('label');
+        var name = label ? label.textContent.replace(':', '').trim() : '';
+        if (KEEP[name]) { label.textContent = KEEP[name]; } else if (!row.classList.contains('title')) { row.classList.add('gfsb-off'); }
+      });
+      Array.prototype.forEach.call(item.querySelectorAll('.fs-6.fw-bold'), function (l) {
+        if (l.textContent.trim() === 'Access') { l.textContent = 'Rules'; }
+      });
+      // short rules: hide the technical lines
+      var technical = /made up until|updated up until|deleted up until|end at any point|automatically granted|check in\/out|concurrent|no buffer/i;
+      Array.prototype.forEach.call(item.querySelectorAll('.accessPlaceHolder > div, .durationPlaceHolder > div'), function (line) {
+        if (technical.test(line.textContent) || !line.textContent.trim()) { line.classList.add('gfsb-off'); }
+      });
+      // footer with the two actions
+      var idEl = item.querySelector('input.id');
+      var id = idEl ? idEl.value : '';
+      var foot = document.createElement('div');
+      foot.className = 'gfsb-rc-f';
+      var book = document.createElement('a');
+      book.className = 'gfsb-rc-btn dark';
+      book.textContent = 'Book this room';
+      book.href = 'reservation.php?rid=' + encodeURIComponent(id);
+      var free = document.createElement('a');
+      free.className = 'gfsb-rc-btn';
+      free.textContent = 'See free times';
+      free.href = 'search-availability.php';
+      foot.appendChild(book);
+      foot.appendChild(free);
+      item.appendChild(foot);
+    });
+    return true;
+  }
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    var done = build();
+    if (done && tries > 5) { clearInterval(timer); }
+    if (tries > 50) { clearInterval(timer); }
+  }, 200);
+})();
+</script>
+{/literal}
+
