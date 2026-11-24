@@ -501,3 +501,64 @@
 </script>
 {/literal}
 
+{literal}
+<script>
+(function () {
+  function build() {
+    var host = document.getElementById('reservation-resources');
+    if (!host) { return true; }
+    if (host.querySelector('.gfsb-dd')) { return true; }
+    var boxes = document.querySelectorAll('#dialogResourceGroups .additionalResourceCheckbox');
+    var primary = document.getElementById('primaryResourceId');
+    if (!boxes.length || !primary) { return false; }
+    var seen = {}, rooms = [];
+    Array.prototype.forEach.call(boxes, function (cb) {
+      var id = cb.getAttribute('resource-id');
+      if (!id || seen[id]) { return; }
+      seen[id] = true;
+      rooms.push({ id: id, name: cb.parentElement.textContent.trim(), color: cb.getAttribute('reservation-color') || '' });
+    });
+    var wrap = document.createElement('div'); wrap.className = 'gfsb-dd';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gfsb-dd-btn';
+    var dot = document.createElement('i'); dot.className = 'gfsb-dot';
+    var label = document.createElement('span');
+    btn.appendChild(dot); btn.appendChild(label);
+    var list = document.createElement('ul'); list.className = 'gfsb-dd-list';
+    var items = [];
+    function close() { wrap.classList.remove('open'); }
+    function sync() {
+      items.forEach(function (it) {
+        var on = it.room.id === String(primary.value);
+        it.el.classList.toggle('on', on);
+        if (on) { label.textContent = it.room.name; dot.style.background = it.room.color || 'transparent'; }
+      });
+    }
+    rooms.forEach(function (room) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'gfsb-dd-item';
+      var d = document.createElement('i'); d.className = 'gfsb-dot'; d.style.background = room.color || 'transparent';
+      b.appendChild(d); b.appendChild(document.createTextNode(room.name));
+      b.addEventListener('click', function () {
+        var dlg = window.jQuery('#dialogResourceGroups');
+        dlg.find('.additionalResourceCheckbox').prop('checked', false);
+        dlg.find('.additionalResourceCheckbox[resource-id="' + room.id + '"]').first().prop('checked', true);
+        window.jQuery('.btnConfirmAddResources').first().trigger('click');
+        close();
+        sync();
+      });
+      li.appendChild(b); list.appendChild(li); items.push({ room: room, el: b });
+    });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('open'); });
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
+    wrap.appendChild(btn); wrap.appendChild(list);
+    host.appendChild(wrap);
+    sync();
+    return true;
+  }
+  var tries = 0;
+  var timer = setInterval(function () { tries++; if (build() || tries > 50) { clearInterval(timer); } }, 200);
+})();
+</script>
+{/literal}
+
