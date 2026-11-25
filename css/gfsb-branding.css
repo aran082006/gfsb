@@ -636,3 +636,7 @@ html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid #08
 /* menu: no Open Invitations and no Help */
 #navInvitations, #navHelpDropdown { display: none !important; }
 
+/* notification preferences: no "pending approved" line; no language switcher */
+.notification-row:has(#approved) { display: none !important; }
+#navLanguageDropdown { display: none !important; }
+
