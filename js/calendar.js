@@ -1,3 +1,15 @@
+/*
+ * GFSB Room Booking: calendar.js
+ * This is LibreBooking 7.1.0's own Web/scripts/calendar.js with GFSB changes.
+ * Every change is marked with a comment that starts with "GFSB:". In short:
+ *   1. The month view shows five whole weeks starting from the week of the chosen day (view "dayGridThirty").
+ *   2. My Calendar also has an Agenda view (a list, view "gfsbAgenda").
+ *   3. The arrows jump five weeks (month and agenda) instead of one month.
+ *   4. The room filter <select> is replaced by a dropdown with a colour square per room.
+ *   5. Each reservation passes its room colour to the CSS (--gfsb-rc) instead of painting itself.
+ *   6. Clicking an empty day opens the new reservation form straight away.
+ * The styles are in css/gfsb-branding.css (section 5).
+ */
 function Calendar(opts) {
   var _options = opts;
   var _fullCalendar;
@@ -32,6 +44,7 @@ function Calendar(opts) {
     }
   }
 
+  // GFSB: the default view is our five-week month ('dayGridThirty')
   function mapLegacyViewToCurrent(viewName) {
     switch (viewName) {
       case 'agendaWeek':
@@ -87,6 +100,7 @@ function Calendar(opts) {
 
     _fullCalendar = new FullCalendar.Calendar(calendarElement, {
       themeSystem: 'standard',
+      // GFSB: toolbar with our two custom buttons (prev30/next30); Month for Bookings, Month and Agenda for My Calendar
       headerToolbar: {
         left: 'prev30,next30,today',
         center: 'title',
@@ -95,6 +109,7 @@ function Calendar(opts) {
       buttonText: {
         today: _options.todayText,
       },
+      // GFSB: arrows that jump five weeks (see gfsbStep)
       customButtons: {
         prev30: {
           icon: 'chevron-left',
@@ -109,6 +124,7 @@ function Calendar(opts) {
           },
         },
       },
+      // GFSB: rows follow the CSS min-height instead of the calendar's aspect ratio
       height: 'auto',
       allDaySlot: false,
       weekNumbers: _options.showWeekNumbers,
@@ -181,6 +197,7 @@ function Calendar(opts) {
       dateClick: dayClick,
       firstDay: _options.firstDay,
       views: {
+        // GFSB: five whole weeks starting on the first day of the week that contains the chosen day
         dayGridThirty: {
           type: 'dayGrid',
           buttonText: _options.monthText,
@@ -195,6 +212,7 @@ function Calendar(opts) {
             return { start: s, end: e };
           },
         },
+        // GFSB: agenda (list) view from the chosen day, five weeks ahead
         gfsbAgenda: {
           type: 'list',
           buttonText: 'Agenda',
@@ -536,6 +554,7 @@ function Calendar(opts) {
     }
   };
 
+  // GFSB: clicking a day goes straight to the new reservation form (no small dialog)
   var dayClick = function (info) {
     dateVar = new Date(info.date);
 
