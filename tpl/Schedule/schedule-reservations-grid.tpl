@@ -34,6 +34,7 @@
                 {assign var=href value="{$CreateReservationPage}?rid={$resource->Id}&sid={$ScheduleId}&rd={formatdate date=$date key=url}"}
                 <tr class="slots" data-resourceid="{$resource->GetId()}">
                     <td class="resourcename">
+                        {* GFSB: small square with the colour of the room *}
                         <i class="gfsb-dot"{if $resource->HasColor()} style="background:{$resource->GetColor()}"{/if}></i>
                         {if ($resource->CanBook || $GuestViewBookable) && $DailyLayout->IsDateReservable($date)}
                             <span resourceId="{$resourceId}"

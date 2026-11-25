@@ -89,6 +89,7 @@ function Calendar(opts) {
     // GFSB: step 35 days (five weeks) in the long view, a week in the week views and a day in the day view
     function gfsbStep(direction) {
       var type = _fullCalendar.view.type;
+      // 35 days for the five-week views, 1 for the day view, 7 for week views
       var days = (type === 'dayGridThirty' || type === 'gfsbAgenda') ? 35 : type === 'timeGridDay' ? 1 : 7;
       var d = new Date(_fullCalendar.getDate().getTime());
       d.setDate(d.getDate() + direction * days);
@@ -104,6 +105,7 @@ function Calendar(opts) {
       headerToolbar: {
         left: 'prev30,next30,today',
         center: 'title',
+        // This file is shared by both pages: My Calendar is recognised by its page id or address.
         right: (document.getElementById('page-my-calendar') || /my-calendar/.test(window.location.pathname)) ? 'dayGridThirty,gfsbAgenda' : 'dayGridThirty',
       },
       buttonText: {
@@ -174,6 +176,7 @@ function Calendar(opts) {
         }
 
         // GFSB: the room colour goes to a CSS variable; the stylesheet draws the soft label with a coloured bar
+        // info.event.backgroundColor is the colour of the room, set by the administrator.
         if (eventBackgroundColor) {
           styleTargets.forEach(function (target) {
             target.style.setProperty('--gfsb-rc', eventBackgroundColor);
@@ -205,9 +208,11 @@ function Calendar(opts) {
             // five whole weeks, starting on the first day of the week that contains the chosen day
             var s = new Date(d.getTime());
             s.setHours(0, 0, 0, 0);
+            // Move back to the first day of the week (0 = Sunday); "+ 7) % 7" keeps the result positive.
             var firstDay = parseInt(_options.firstDay, 10) || 0;
             s.setDate(s.getDate() - ((s.getDay() - firstDay + 7) % 7));
             var e = new Date(s.getTime());
+            // The end date is exclusive: 35 days = 5 rows of 7.
             e.setDate(e.getDate() + 35);
             return { start: s, end: e };
           },
@@ -265,6 +270,7 @@ function Calendar(opts) {
       if (!select.length) {
         return;
       }
+      // One colour per room, in the order of the filter list (same order as the rooms in the admin panel).
       var colors = ['#00BCF2', '#FC5914', '#FFFF14', '#FF148A'];
       var wrap = $('<div class="gfsb-dd"></div>');
       var btn = $('<button type="button" class="gfsb-dd-btn" aria-haspopup="listbox" aria-expanded="false"></button>');
@@ -277,6 +283,7 @@ function Calendar(opts) {
       select.find('option').each(function () {
         var opt = $(this);
         var value = opt.val();
+        // Keep "All Reservations" (value 's') and the rooms; skip the schedule entry (for example 's1').
         if (opt.hasClass('schedule') && value !== 's') {
           return;
         }
@@ -291,6 +298,7 @@ function Calendar(opts) {
         }
         item.append(document.createTextNode(opt.text().trim()));
         item.attr('data-value', value).data('color', color);
+        // Choosing an item changes the hidden <select>, so LibreBooking's own filter code does the work.
         item.on('click', function () {
           select.val(value).trigger('change');
           close();
@@ -328,6 +336,7 @@ function Calendar(opts) {
       select.on('change', sync);
       sync();
       wrap.append(btn).append(list);
+      // Put the dropdown inside the calendar toolbar so everything sits on one line.
       var toolbar = $('.fc-header-toolbar').first();
       if (toolbar.length) {
         toolbar.append(wrap);
@@ -605,6 +614,7 @@ function Calendar(opts) {
     // GFSB: with "All reservations" no room is chosen yet: start with the first room (it can be changed in the form)
     var reservationUrl = _options.reservationUrl;
     var firstRoom = $('#calendarFilter option.resource').first().val();
+    // The regular expression matches an empty "rid=" parameter in the address; option values look like 'r3'.
     if (firstRoom && /([?&])rid=(&|$)/.test(reservationUrl)) {
       reservationUrl = reservationUrl.replace(/([?&])rid=(&|$)/, '$1rid=' + firstRoom.replace('r', '') + '$2');
     }

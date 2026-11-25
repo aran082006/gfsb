@@ -34,6 +34,7 @@
         ]
     ]}
 
+    {* GFSB: loop over the three groups (Available, Unavailable, Unavailable all day) and print one card per room. *}
     {assign var=anyData value=false}
 
     {foreach from=$sections item=section}
@@ -58,6 +59,8 @@
                             {assign var=dateFormat value='schedule_daily'}
                         {/if}
 
+                        {* GFSB: one room card. {cycle} gives a fallback band colour; the CSS then colours it by resource-id.
+The classes "availabilityItem", "resourceNameSelector" and "reserveButton" are LibreBooking's: its scripts use them. *}
                         <div class="gfsb-card availabilityItem">
                             <div class="gfsb-card-band {cycle values='gfsb-band-1,gfsb-band-2,gfsb-band-3,gfsb-band-4'}"></div>
                             <div class="gfsb-card-body">

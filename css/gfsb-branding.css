@@ -71,6 +71,7 @@ body { background: var(--gfsb-page); }
 body, .btn, input, select, textarea { font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
 
 /* header strip with logo and title */
+/* LibreBooking's header has no id or class of its own, so it is selected by its Bootstrap classes. */
 body > div.d-flex.align-items-center {
   background: var(--gfsb-blue);
   margin: 0 !important;
@@ -92,6 +93,7 @@ footer[role="contentinfo"] {
   background: var(--gfsb-ink) !important; color: #D5DDE4; text-align: left !important; border-top: 0 !important;
   padding: 20px 28px !important; font-family: ui-monospace, Consolas, monospace; font-size: 12px;
 }
+/* The credit line is added with CSS, so the footer template does not need to change. */
 footer[role="contentinfo"]::before { content: "GFSB Room Booking · Built by University of Gibraltar students"; display: block; margin-bottom: 0; }
 footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 
@@ -128,6 +130,7 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
    3. LOGIN AND REGISTER
    ========================================================================== */
 
+/* The login card has no id: these are the Bootstrap classes of its column. */
 .col-md-6.col-12.mx-auto.mt-5 { max-width: 560px; }
 
 #registration-box { max-width: 700px; }
@@ -186,6 +189,7 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 .gfsb-rooms-sub { color: var(--gfsb-muted); font-size: 0.9rem; }
 .gfsb-rooms-help { margin: 8px 0 0 0; font-size: 0.95rem; color: var(--gfsb-ink); }
 .gfsb-section-title { font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem; color: var(--gfsb-muted); margin: 18px 0 8px 0; }
+/* Four room cards in a row (two on tablets, one on phones: see the media queries below). */
 .gfsb-cards { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--gfsb-ink); background: #fff; }
 .gfsb-card { border-right: 2px solid var(--gfsb-ink); display: flex; flex-direction: column; }
 .gfsb-card:last-child { border-right: 0; }
@@ -221,6 +225,8 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 }
 
 /* blocks under the rooms: two columns; rooms use the full width and go first; news on the right */
+/* LibreBooking wraps every dashboard block in its own plain <div>. This selects their common parent
+   (the element that has a child <div> containing the announcements) and turns it into a two-column grid. */
 *:has(> div > #announcementsDashboard) { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 20px; align-items: start; }
 *:has(> div > #announcementsDashboard) > div { min-width: 0; }
 *:has(> div > #announcementsDashboard) > div:has(> #availabilityDashboard) { order: -1; grid-column: 1 / -1; }
@@ -267,7 +273,9 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 .timespan:first-child { margin-top: 0; }
 .timespan.bg-warning { background: var(--gfsb-grey) !important; color: var(--gfsb-ink); border-bottom: 2px solid var(--gfsb-ink) !important; }
 /* hide the day strips that have no reservations */
+/* A day heading followed directly by another heading (or by nothing) has no reservations under it. */
 .timespan:has(+ .timespan), .timespan:last-child { display: none; }
+/* Each upcoming reservation is four Bootstrap columns; they are re-placed in a 2x2 grid by position. */
 .reservation.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; margin: 0 !important; padding: 12px 0 !important; border-bottom: 1px solid var(--gfsb-grey) !important; cursor: pointer; }
 .reservation.row > div { width: auto; max-width: none; padding: 0; }
 .reservation.row > div:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 700; font-size: 1.05rem; }
@@ -287,6 +295,7 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 
 /* toolbar: dates, dropdown, arrows with Today, Month (and Agenda) on one line */
 .fc .fc-toolbar.fc-header-toolbar { flex-wrap: nowrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+/* FullCalendar prints three toolbar groups. "order" rearranges them: dates, dropdown, arrows, views. */
 .fc .fc-toolbar-chunk:nth-child(2) { order: -1; margin-right: auto; }
 .fc .fc-header-toolbar .gfsb-dd { order: 1; margin-left: 0; min-width: 260px; }
 .fc .fc-toolbar-chunk:nth-child(1) { order: 2; }
@@ -310,6 +319,7 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 .fc .fc-scrollgrid td, .fc .fc-scrollgrid th { border-color: var(--gfsb-grey) !important; border-width: 1px !important; }
 .fc th.fc-col-header-cell { background: var(--gfsb-ink) !important; border-color: #3A4652 !important; }
 .fc th.fc-col-header-cell .fc-col-header-cell-cushion { color: #fff !important; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 10px 12px; }
+/* !important is needed because earlier FullCalendar and LibreBooking rules colour these cells. */
 .fc td.fc-daygrid-day { background: #fff !important; }
 .fc td.fc-daygrid-day.fc-day-past { background: var(--gfsb-paper) !important; }
 .fc td.fc-daygrid-day.fc-day-today { background: #fff !important; }
@@ -321,6 +331,7 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 
 /* reservations: soft label with a coloured bar. The room colour comes from js/calendar.js in --gfsb-rc */
 .fc .fc-event { border: 2px solid var(--gfsb-ink); border-radius: 0; font-weight: 700; font-size: 12px; padding: 2px 6px; margin-top: 4px; }
+/* color-mix: 20% of the room colour over white for the label, the full colour for the bar. */
 .fc a.fc-daygrid-event { background: color-mix(in srgb, var(--gfsb-rc, var(--gfsb-blue)) 20%, #fff) !important; border: 0 !important; border-left: 5px solid var(--gfsb-rc, var(--gfsb-blue)) !important; border-radius: 0 !important; margin: 4px 6px 0 !important; padding: 3px 6px !important; font-size: 11.5px; font-weight: 500; color: var(--gfsb-ink) !important; text-decoration: none; }
 .fc a.fc-daygrid-event * { color: var(--gfsb-ink) !important; }
 .fc a.fc-daygrid-event .fc-event-time { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 700; }
@@ -356,12 +367,14 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 
 /* date navigation */
 .schedule-dates { justify-content: flex-start !important; align-items: center; gap: 8px !important; margin: 0 0 18px !important; font-family: ui-monospace, Consolas, monospace; font-size: 0.95rem !important; text-transform: uppercase; letter-spacing: 0.05em; }
+/* Reorder the three date links: previous, today, next. */
 .schedule-dates a:nth-of-type(2) { order: -1; }
 .schedule-dates a:nth-of-type(3) { order: 1; }
 .schedule-dates a:nth-of-type(1) { order: 2; }
 .schedule-dates .change-date { display: inline-block; border: 2px solid var(--gfsb-ink); padding: 8px 16px; color: var(--gfsb-ink) !important; text-decoration: none; line-height: 1; font-weight: 700; }
 .schedule-dates .change-date:hover { background: var(--gfsb-ink); color: #fff !important; }
 .schedule-dates .change-date .bi::before { font-family: inherit !important; font-weight: 700; }
+/* Replace LibreBooking's icons with words and arrows (\2190 is a left arrow, \2192 a right arrow). */
 .schedule-dates .bi-house-fill::before { content: "TODAY"; }
 .schedule-dates .bi-arrow-left-circle-fill::before { content: "\2190"; }
 .schedule-dates .bi-arrow-right-circle-fill::before { content: "\2192"; }
@@ -370,6 +383,7 @@ footer[role="contentinfo"] a { color: #D5DDE4 !important; }
 table.reservations { border: 2px solid var(--gfsb-ink); margin-bottom: 18px; }
 table.reservations thead td, table.reservations thead tr.today td { background: var(--gfsb-ink) !important; color: #fff !important; font-family: ui-monospace, Consolas, monospace; font-size: 12px; border-color: #444 !important; }
 table.reservations td.slot { border-color: #BFC7CE; }
+/* Diagonal stripes for time slots in the past. */
 table.reservations td.pasttime { background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 8px); }
 table.reservations td.resourcename { background: #fff !important; font-weight: 700; }
 table.reservations td.resourcename a { color: var(--gfsb-ink) !important; text-decoration: none; }
@@ -397,6 +411,7 @@ table.reservations td.resourcename a { color: var(--gfsb-ink) !important; text-d
 #form-reservation #reservation-resources { display: grid; grid-template-columns: 170px 1fr; column-gap: 20px; align-items: center; }
 #form-reservation .reservationDates > .d-flex.flex-wrap { flex-direction: column; align-items: stretch !important; }
 #form-reservation .reservationDates .form-group.d-flex { padding: 8px 0; margin: 0 !important; }
+/* Fixed label width, so Begin, End and Repeat line up with the other rows. */
 #form-reservation .reservationDates label.reservationDate, #form-reservation #repeatDiv label.fw-bold { width: 190px; flex: none; margin: 0; padding: 0 !important; text-align: left !important; }
 #form-reservation .reservationDates .form-group.d-flex .flatpickr-wrapper { margin-right: 10px; }
 #form-reservation .reservationLength, #form-reservation .reservationDates .d-flex.ms-5 { margin-left: 190px !important; padding: 4px 0; }
@@ -405,7 +420,9 @@ table.reservations td.resourcename a { color: var(--gfsb-ink) !important; text-d
 #form-reservation .form-control, #form-reservation .form-select { min-height: 44px; font-size: 15px; border: 2px solid var(--gfsb-ink); border-radius: 0; }
 
 /* the regrouped form */
+/* "gfsb-built" is added by the script once it has regrouped the form (see tpl/globalheader.tpl, part 1). */
 #form-reservation > .row.gx-2.gfsb-built { display: block; border: 0 !important; background: transparent !important; margin: 0 0 14px !important; }
+/* Remove Bootstrap's column widths and borders from the new containers. */
 #form-reservation > .row.gx-2.gfsb-built > * { padding: 0 !important; border: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; background: transparent !important; }
 #form-reservation > .row.gx-2.gfsb-built > .gfsb-bk { border: 2px solid var(--gfsb-ink) !important; background: #fff !important; }
 #form-reservation > .row.gx-2.gfsb-built > .gfsb-acc { border: 2px solid var(--gfsb-ink) !important; background: #fff !important; margin-top: 14px !important; }
@@ -424,6 +441,7 @@ table.reservations td.resourcename a { color: var(--gfsb-ink) !important; text-d
 
 /* "Participants" accordion */
 .gfsb-acc-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px 16px; border: 0; background: #fff; color: var(--gfsb-ink); font: inherit; font-size: .95rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; cursor: pointer; text-align: left; }
+/* The + / minus sign of the accordion (\2212 is the minus character). */
 .gfsb-acc-btn::after { content: "+"; font-size: 1.2rem; line-height: 1; }
 .gfsb-acc.open > .gfsb-acc-btn { border-bottom: 2px solid var(--gfsb-ink); }
 .gfsb-acc.open > .gfsb-acc-btn::after { content: "\2212"; }
@@ -440,6 +458,7 @@ table.reservations td.resourcename a { color: var(--gfsb-ink) !important; text-d
 #form-reservation .reservationButtons .btn .bi { display: none; }
 
 /* room dropdown instead of the "Change" dialog (script 2) */
+/* Hidden, not removed: our dropdown still uses LibreBooking's own dialog behind the scenes. */
 #reservation-resources #btnAddResources, #reservation-resources > .d-inline-block { display: none !important; }
 #reservation-resources .gfsb-dd { margin: 0; width: 100%; min-width: 0; }
 #reservation-resources .gfsb-dd-btn { padding: 12px 14px; min-height: 44px; }
@@ -452,6 +471,7 @@ table.reservations td.resourcename a { color: var(--gfsb-ink) !important; text-d
 
 .page-search-availability > .card { border: 2px solid var(--gfsb-ink); border-radius: 0; box-shadow: none !important; background: #fff; }
 .page-search-availability > .card > .card-body { padding: 0; }
+/* Rename the title with CSS only: the original text gets size 0 and ::after prints "Search". */
 .page-search-availability h1.border-bottom { font-size: 0 !important; text-align: left !important; margin: 0 !important; padding: 0 !important; border-bottom: 2px solid var(--gfsb-ink) !important; }
 .page-search-availability h1.border-bottom::after { content: "Search"; display: block; padding: 11px 16px; font-size: .95rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .page-search-availability .gfsb-hide { display: none !important; }
@@ -460,6 +480,7 @@ table.reservations td.resourcename a { color: var(--gfsb-ink) !important; text-d
 .gfsb-fg .fw-bold { display: none; }
 .gfsb-lbl { padding-top: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
 .gfsb-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-width: 0; }
+/* The moved fields keep their Bootstrap column classes; reset them inside our rows. */
 .gfsb-ctl > .form-group, .gfsb-ctl > div { width: auto !important; max-width: none !important; flex: 0 0 auto; padding: 0 !important; margin: 0 !important; }
 .gfsb-ctl > .gfsb-dd { flex: 1 1 100% !important; width: 100% !important; }
 .gfsb-dd.gfsb-dd-wide { margin: 0; width: 100%; min-width: 0; }
@@ -494,6 +515,7 @@ table.reservations td.resourcename a { color: var(--gfsb-ink) !important; text-d
       the intro text, the room colour and the two buttons.
    ========================================================================== */
 
+/* Everything here starts with html.gfsb-rcpage so it cannot affect the admin page, which uses the same ids. */
 html.gfsb-rcpage #page-manage-resources h1.float-start { font-weight: 700; letter-spacing: -.02em; }
 html.gfsb-rcpage #page-manage-resources > .accordion, html.gfsb-rcpage #filter-resources-panel { display: none !important; }
 html.gfsb-rcpage #page-manage-resources .dt-buttons, html.gfsb-rcpage #page-manage-resources .dt-info, html.gfsb-rcpage #page-manage-resources .dt-length { display: none !important; }
@@ -549,6 +571,7 @@ html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid var
 #page-view-reservation #reservationDetails .row > * { width: 100%; max-width: 100%; padding: 0; }
 #page-view-reservation #reservationDetails > .col-12, #page-view-reservation #reservationDetails > .row > .col-md-6 { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; padding: 11px 0; border-bottom: 1px solid var(--gfsb-grey); align-items: baseline; font-size: 15px; }
 #page-view-reservation #reservationDetails > .col-12:last-child { border-bottom: 0; }
+/* display: contents lets the label and the value become direct cells of the row grid. */
 #page-view-reservation #reservationDetails .float-start { float: none; display: contents; }
 #page-view-reservation #reservationDetails .float-end { display: none; }
 #page-view-reservation #reservationDetails .fw-bold { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 500 !important; letter-spacing: .1em; text-transform: uppercase; color: var(--gfsb-ink); margin: 0; }
@@ -559,6 +582,7 @@ html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid var
 #page-view-reservation #reservationParticipation .btn-info { border: 2px solid var(--gfsb-ink); border-radius: 0; background: var(--gfsb-ink); color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 #page-view-reservation #reservationParticipation .btn-info:hover { background: var(--gfsb-ink-soft); color: #fff; }
 #page-view-reservation #ro-participantList .fw-bold, #page-view-reservation #ro-inviteeList .fw-bold { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 500 !important; letter-spacing: .1em; text-transform: uppercase; margin: 14px 0 6px; }
+/* Hide the custom-attributes block only when it is empty. */
 #page-view-reservation #reservationFormDiv > .row > .same-height:has(> #custom-attributes-placeholder:empty) { display: none; }
 #page-view-reservation #reservationFormDiv > .row > .buttons { grid-column: 1 / -1; padding: 14px 16px; border-top: 2px solid var(--gfsb-ink); background: var(--gfsb-paper); }
 #page-view-reservation .buttons .float-end { float: none !important; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -568,6 +592,7 @@ html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid var
 @media (max-width: 860px) { #page-view-reservation #reservationFormDiv > .row { grid-template-columns: 1fr; } #page-view-reservation #reservationDetails { border-right: 0; border-bottom: 1px solid var(--gfsb-grey); } }
 
 /* hover card: the small card that appears when you hold the mouse over a reservation */
+/* LibreBooking's popup is a Bootstrap tooltip: its colours are set through Bootstrap variables. */
 .respopup-tooltip { --bs-tooltip-bg: #fff; --bs-tooltip-color: var(--gfsb-ink); --bs-tooltip-opacity: 1; }
 .respopup-tooltip .tooltip-inner { max-width: 340px; padding: 12px 14px; border: 2px solid var(--gfsb-ink); border-radius: 0; background: #fff; color: var(--gfsb-ink); box-shadow: 4px 4px 0 var(--gfsb-ink); text-align: left; font-size: 13px; line-height: 1.45; }
 .respopup-tooltip .tooltip-arrow { display: none; }
@@ -578,8 +603,11 @@ html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid var
    ========================================================================== */
 
 /* Schedule menu: only Bookings, My Calendar and Find a Time */
+/* "Search Reservations" shares its id with "Find a Time", so it is selected by its link address. */
 #navResourceCalendar, #navScheduleDropdown li:has(a[href*="search-reservations"]) { display: none !important; }
 /* no Open Invitations, no Help, no language switcher */
 #navInvitations, #navHelpDropdown, #navLanguageDropdown { display: none !important; }
 /* bookings are confirmed at once: no "pending approved" notification */
 .notification-row:has(#approved) { display: none !important; }
+/* logged out (login and register): no Schedule menu and no Log In link */
+#navLogIn, #navScheduleDropdown:has(#navViewSchedule) { display: none !important; }

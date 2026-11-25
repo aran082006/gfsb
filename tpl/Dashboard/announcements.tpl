@@ -2,6 +2,7 @@
 	<div class="accordion-header dashboardHeader">
 		<button class="accordion-button collapsed link-primary fw-bold" type="button" data-bs-toggle="collapse"
 			data-bs-target="#announcementsContents" aria-expanded="false" aria-controls="announcementsContents">
+			{* GFSB: fixed title instead of the translated word "Announcements" *}
 			News from GFSB <span
 				class="badge bg-primary ms-1">{$Announcements|default:array()|count}</span>
 		</button>

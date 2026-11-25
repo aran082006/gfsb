@@ -13,6 +13,7 @@
     <div class="col-sm-3 col-6">{formatdate date=$reservation->StartDate->ToTimezone($Timezone) key=dashboard} -
         {formatdate date=$reservation->EndDate->ToTimezone($Timezone) key=dashboard}</div>
     {*<div class="col-sm-2 col-6">{formatdate date=$reservation->EndDate->ToTimezone($Timezone) key=dashboard}</div>*}
+    {* GFSB: the room name is printed on the colour of the room *}
     <div class="col-sm-{if $checkin || $checkout}2{else}3{/if} col-12"{if $reservation->ResourceColor} style="background: {$reservation->ResourceColor};"{/if}>{$reservation->ResourceNames|join:', '}</div>
     {if $allowCheckin}
         {if $checkin}

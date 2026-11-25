@@ -17,6 +17,7 @@
 	</div>
 </section>
 
+{* GFSB: three steps that explain how booking works *}
 <div class="gfsb-steps">
 	<div><span class="gfsb-num">1</span><div><b>Choose a room</b><span>Pick one of our four rooms and a free time.</span></div></div>
 	<div><span class="gfsb-num">2</span><div><b>Choose your time</b><span>Pick the hours in 30-minute steps.</span></div></div>
@@ -28,6 +29,7 @@
 		{foreach from=$items item=dashboardItem}
 			<div>{$dashboardItem->PageLoad()}</div>
 		{/foreach}
+		{* GFSB: contact block, shown as one more dashboard block *}
 		<div class="gfsb-help">
 			<div class="gfsb-help-head">Need a hand?</div>
 			<p>GFSB House, 122 Irish Town<br>gfsb@gfsb.gi<br>+350 200 47722</p>

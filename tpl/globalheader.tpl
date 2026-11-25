@@ -202,6 +202,7 @@
                                     </li>
                                 </ul>
                             </li>
+                            {* GFSB: the old "Check" menu (Resources and Schedules) is replaced by this single link *}
                             <li class="nav-item" id="navResources">
                                 <a class="nav-link link-primary" href="{$Path}view_resources.php">{translate key=Resources}</a>
                             </li>
@@ -547,6 +548,7 @@
   onReady(function () {
     var form = document.getElementById('form-reservation');
     if (!form) { return; }
+    // ":scope >" looks only at direct children of the form.
     var row = form.querySelector(':scope > .row.gx-2');
     if (!row || row.classList.contains('gfsb-built')) { return; }
 
@@ -556,10 +558,12 @@
     var title = row.querySelector(':scope > .reservationTitle');
     var desc = row.querySelector(':scope > .reservationDescription');
     var groups = kids.filter(function (k) { return k.classList.contains('form-group'); });
+    // The .form-group children are, in order: owner, participant list, accessories, invitees.
     var owner = groups[0];
     var part = groups[1];
     var inv = groups[groups.length - 1];
     var acc = row.querySelector(':scope > .form-group > .accessoriesDiv');
+    // If LibreBooking's structure is not the expected one, do nothing and keep the normal form.
     if (!res || !dates || !title || !desc || !owner || !part || !inv || part === inv) { return; }
 
     /* card with the booking fields */
@@ -594,6 +598,7 @@
     var host = document.getElementById('reservation-resources');
     if (!host) { return true; }
     if (host.querySelector('.gfsb-dd')) { return true; }
+    // The room list (with names and colours) is read from LibreBooking's own "Change" dialog.
     var boxes = document.querySelectorAll('#dialogResourceGroups .additionalResourceCheckbox');
     var primary = document.getElementById('primaryResourceId');
     if (!boxes.length || !primary) { return false; } /* the dialog is not loaded yet */
@@ -604,6 +609,7 @@
 
     Array.prototype.forEach.call(boxes, function (cb) {
       var id = cb.getAttribute('resource-id');
+      // A room can appear twice in the dialog (once per group): add it only once.
       if (!id || seen[id]) { return; }
       seen[id] = true;
       var name = cb.parentElement.textContent.trim();
@@ -633,8 +639,10 @@
     var any = document.getElementById('anyResource');
     var select = document.getElementById('resourceGroups');
     if (!top || !any || !select || top.children.length < 5) { return; }
+    // Columns of the original first row: 0 any resource, 1 room list, 2 hours, 3 minutes, 4 specific time.
     var colHours = top.children[2], colMin = top.children[3], colSpec = top.children[4];
     var kids = Array.prototype.slice.call(form.children);
+    // Original form blocks: 1 date shortcuts, 2 repeat, 3 "More Options".
     var quick = kids[1], repeat = kids[2], more = kids[3];
 
     /* a row: label on the left, the existing fields on the right */
@@ -691,6 +699,7 @@
 
     poll(function () {
       var page = document.getElementById('page-manage-resources');
+      // Each room is one collapsible item in LibreBooking's table.
       var items = document.querySelectorAll('#resourcesTable tbody .accordion-item');
       if (!page || !items.length) { return false; }
 
