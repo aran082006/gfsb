@@ -632,3 +632,7 @@ html.gfsb-rcpage #resourcesTable .accordion-item.gfsb-rc { border: 2px solid #08
 .gfsb-cards .gfsb-card:has(a[resource-id="2"]) > .gfsb-card-band { background: #FC5914 !important; }
 .gfsb-cards .gfsb-card:has(a[resource-id="3"]) > .gfsb-card-band { background: #FFFF14 !important; }
 .gfsb-cards .gfsb-card:has(a[resource-id="4"]) > .gfsb-card-band { background: #FF148A !important; }
+
+/* menu: no Open Invitations and no Help */
+#navInvitations, #navHelpDropdown { display: none !important; }
+
