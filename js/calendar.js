@@ -156,6 +156,7 @@ function Calendar(opts) {
           case 'timeGridDay':
           case 'listWeek':
           case 'listDay':
+            // GFSB: in the five-week view keep the chosen day, so the user comes back to the same weeks
             startStr = dateHelper.formatDate(info.view.type === 'dayGridThirty' ? _fullCalendar.getDate() : info.view.currentStart);
             break;
           default:
@@ -185,6 +186,7 @@ function Calendar(opts) {
       },
       eventClick: function (info) {
         var startStr =
+          // GFSB: same rule as above when a reservation is clicked
           (info.view.type === 'dayGridMonth' || info.view.type === 'dayGridThirty')
             ? dateHelper.formatDate(info.view.type === 'dayGridThirty' ? _fullCalendar.getDate() : info.view.currentStart)
             : dateHelper.formatDate(info.event.start);
@@ -267,6 +269,7 @@ function Calendar(opts) {
     // GFSB: custom dropdown that drives the hidden <select id="calendarFilter">
     (function () {
       var select = $('#calendarFilter');
+      // Pages without the room filter: do nothing.
       if (!select.length) {
         return;
       }
@@ -287,6 +290,7 @@ function Calendar(opts) {
         if (opt.hasClass('schedule') && value !== 's') {
           return;
         }
+        // Only rooms get a colour; 'All Reservations' has none.
         var color = '';
         if (opt.hasClass('resource')) {
           color = colors[roomIndex % colors.length];
@@ -306,10 +310,12 @@ function Calendar(opts) {
         items.push(item);
         list.append($('<li></li>').append(item));
       });
+      // Closes the list and tells screen readers it is closed (aria-expanded).
       function close() {
         wrap.removeClass('open');
         btn.attr('aria-expanded', 'false');
       }
+      // Marks the selected option and copies its name and colour to the button.
       function sync() {
         var current = String(select.val());
         $.each(items, function (i, item) {
@@ -322,17 +328,20 @@ function Calendar(opts) {
           }
         });
       }
+      // stopPropagation: the click does not reach 'document', which would close the list at once.
       btn.on('click', function (e) {
         e.stopPropagation();
         var open = !wrap.hasClass('open');
         wrap.toggleClass('open', open);
         btn.attr('aria-expanded', String(open));
       });
+      // Clicking outside or pressing Escape closes the list.
       $(document).on('click', close).on('keydown', function (e) {
         if (e.key === 'Escape') {
           close();
         }
       });
+      // Keeps the dropdown in step with the hidden <select>, also on first load.
       select.on('change', sync);
       sync();
       wrap.append(btn).append(list);
@@ -579,6 +588,7 @@ function Calendar(opts) {
     }
   };
 
+  // GFSB: clicking a time slot also opens the new reservation form
   var handleTimeClick = function () {
     openNewReservation();
   };

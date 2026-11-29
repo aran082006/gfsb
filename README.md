@@ -1,6 +1,20 @@
-# GFSB LibreBooking theme
+# GFSB Room Booking System
 
-Custom templates, CSS and calendar script for the GFSB Room Booking System (LibreBooking 7.1.0, UniGib Computer Science Year 3).
+A room booking system for the Gibraltar Federation of Small Businesses (GFSB), built as a Year 3 group project at the University of Gibraltar. It is based on the open-source LibreBooking 7.1.0, running in Docker, with a redesigned interface.
+
+This is a student project, not an official GFSB product.
+
+**Tech:** Docker and Docker Compose, MariaDB, Smarty (PHP) templates, CSS, JavaScript (FullCalendar), AWS EC2, Git.
+
+## My part
+
+- Redesigned the interface: dashboard, calendars, booking form, "Find a Time", room list and menus, following the client's brand.
+- Ran LibreBooking in Docker on AWS EC2 with my group, set up daily database backups and patched a PHP vulnerability.
+- Built this repository's local sandbox and Dockerfile.
+
+The redesign was tested in the local sandbox and then deployed to the live server on AWS EC2.
+
+## What is in the repository
 
 Only the files we changed live here. The rest is the unmodified LibreBooking image.
 
@@ -17,7 +31,7 @@ Only the files we changed live here. The rest is the unmodified LibreBooking ima
 
 ## Two ways to use it
 
-- **Local sandbox:** each file is mounted read-only with `docker-compose.yml` (see `librebooking-local`). Edit, restart the `app` service, press Ctrl+Shift+R.
+- **Local sandbox:** each file is mounted read-only with `docker-compose.yml` (see `sandbox/`). Edit, restart the `app` service, press Ctrl+Shift+R.
 - **Server:** build one image that contains the files (see `Dockerfile`):
 
 ```
@@ -39,3 +53,12 @@ They live in the database or in `config.php`, so they must be repeated by hand o
 
 The first commit holds the original 7.1.0 templates, so `git diff` shows exactly what we changed.
 Do not commit passwords, `.env` files or keys.
+
+## Folders added for this repository
+
+- `sandbox/`: local test environment. Copy `.env.example` to `.env`, set your own passwords, then run `docker compose up -d` inside the folder and open http://localhost:8080. A new sandbox starts empty, so run the LibreBooking installer the first time.
+- `database/schema.sql`: database structure only (57 tables), without any data.
+
+## Licence
+
+These templates and the calendar script are modified copies of LibreBooking files (LibreBooking is released under GPL-3.0).

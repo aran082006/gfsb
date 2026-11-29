@@ -1,4 +1,7 @@
+# Files that Docker does not send to the image build
 .git
 .gitignore
 README.md
 *.md
+sandbox
+database

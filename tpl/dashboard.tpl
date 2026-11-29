@@ -11,6 +11,7 @@
 			<a class="gfsb-btn" href="{$Path}{Pages::CALENDAR}">See the calendar</a>
 		</div>
 	</div>
+	{* GFSB: decorative logo squares, hidden from screen readers *}
 	<div class="gfsb-hero-side" aria-hidden="true">
 			<div class="gfsb-sqlogo"><b>G</b><b>F</b><b>S</b><b>B</b></div>
 			<div class="gfsb-arrowsq">&#8599;</div>
@@ -24,6 +25,7 @@
 	<div><span class="gfsb-num">3</span><div><b>It is booked</b><span>Free time is confirmed at once.</span></div></div>
 </div>
 
+{* LibreBooking's own dashboard blocks (each one loads itself) *}
 <div class="accordion" id="page-dashboard">
 	<div id="dashboardList">
 		{foreach from=$items item=dashboardItem}

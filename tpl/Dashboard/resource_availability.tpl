@@ -35,10 +35,12 @@
     ]}
 
     {* GFSB: loop over the three groups (Available, Unavailable, Unavailable all day) and print one card per room. *}
+    {* Remembers if any room was printed, to show 'None' at the end *}
     {assign var=anyData value=false}
 
     {foreach from=$sections item=section}
         {assign var=hasData value=false}
+        {* The cards are built first and printed later, so empty groups show no title *}
         {capture name=cards assign=cards}
             {foreach from=$Schedules item=s}
                 {assign var=availability value=$section.data[$s->GetId()]}
@@ -95,6 +97,7 @@ The classes "availabilityItem", "resourceNameSelector" and "reserveButton" are L
             {/foreach}
         {/capture}
 
+        {* Print the group only if it has rooms ('Available' needs no title) *}
         {if $hasData}
             {assign var=anyData value=true}
             {if $section.title != 'Available'}
@@ -104,6 +107,7 @@ The classes "availabilityItem", "resourceNameSelector" and "reserveButton" are L
         {/if}
     {/foreach}
 
+    {* No rooms at all: show 'None' *}
     {if !$anyData}
         <div class="no-data text-center fst-italic fs-5">
             {translate key=None}

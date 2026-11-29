@@ -1,3 +1,4 @@
+# Never upload passwords or private keys
 .env
 *.env
 *.pem

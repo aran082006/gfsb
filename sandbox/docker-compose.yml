@@ -1,0 +1,56 @@
+# Private LibreBooking sandbox on this PC. Only reachable from http://localhost:8080
+services:
+  # MariaDB database. Its data lives in the "lbdb" volume, so it survives restarts.
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - lbdb:/var/lib/mysql
+    # The app waits until the database answers before starting (see depends_on).
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # LibreBooking 7.1.0, the official image. Our theme files are mounted on top of it.
+  app:
+    image: librebooking/librebooking:7.1.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"   # only this PC, not the network
+    environment:
+      LB_DATABASE_NAME: ${MYSQL_DATABASE}
+      LB_DATABASE_USER: ${MYSQL_USER}
+      LB_DATABASE_PASSWORD: ${MYSQL_PASSWORD}
+      LB_DATABASE_HOSTSPEC: db
+      LB_INSTALL_PASSWORD: ${LB_INSTALL_PASSWORD}
+      LB_DEFAULT_TIMEZONE: Europe/Gibraltar
+      LB_SCRIPT_URL: http://localhost:8080/Web
+    volumes:
+      # config.php and settings (kept between restarts)
+      - lbconfig:/config
+      # GFSB theme (read-only): our templates and CSS on top of the original files
+      # dashboard page and room cards
+      - ../tpl/dashboard.tpl:/var/www/html/tpl/dashboard.tpl:ro
+      - ../tpl/Dashboard/resource_availability.tpl:/var/www/html/tpl/Dashboard/resource_availability.tpl:ro
+      # all the styles (LibreBooking loads it as custom-style.css)
+      - ../css/gfsb-branding.css:/var/www/html/Web/css/custom-style.css:ro
+      # news, upcoming reservations and the schedule grid
+      - ../tpl/Dashboard/announcements.tpl:/var/www/html/tpl/Dashboard/announcements.tpl:ro
+      - ../tpl/Dashboard/dashboard_reservation.tpl:/var/www/html/tpl/Dashboard/dashboard_reservation.tpl:ro
+      - ../tpl/Schedule/schedule-reservations-grid.tpl:/var/www/html/tpl/Schedule/schedule-reservations-grid.tpl:ro
+      # menu and our page scripts; calendar script below
+      - ../tpl/globalheader.tpl:/var/www/html/tpl/globalheader.tpl:ro
+      - ../js/calendar.js:/var/www/html/Web/scripts/calendar.js:ro
+volumes:
+  lbdb:
+  lbconfig:

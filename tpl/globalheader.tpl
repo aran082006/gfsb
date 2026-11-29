@@ -180,6 +180,7 @@
                                 <a href="#" class="nav-link link-primary dropdown-toggle" role="button"
                                     data-bs-toggle="dropdown">{translate key="Schedule"}</a>
                                 <ul class="dropdown-menu">
+                                    {* GFSB: "Bookings" opens the month calendar *}
                                     <li id="navBookings"><a class="dropdown-item"
                                             href="{$Path}{Pages::CALENDAR}">{translate key="Bookings"}</a>
                                     </li>
@@ -454,19 +455,15 @@
 <script>
 (function () {
 
-  /* ---------------------------------------------------------------------
-     0. HELPERS
-     --------------------------------------------------------------------- */
-
-  /* create an element with a class and optional text */
+  /* ===== 0. HELPERS ===== */
+// Helper: creates an HTML element (with class and text) from JavaScript, so we don't edit LibreBooking's internal templates.
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) { node.className = className; }
     if (text) { node.textContent = text; }
     return node;
   }
-
-  /* run fn once the page has been read */
+// Runs 'fn' only once the HTML has been read, so the elements placed below this script already exist.
   function onReady(fn) {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', fn);
@@ -474,24 +471,18 @@
       fn();
     }
   }
-
-  /* LibreBooking fills some parts with Ajax: try every 200 ms (max 10 s) until fn returns true.
-     keepTrying: do not stop on the first success until this many tries have passed. */
+// Retries 'fn' every 200 ms, for elements that LibreBooking loads late. Stops when 'fn' returns true or after about 10 seconds.
   function poll(fn, minTries) {
     var tries = 0;
     var timer = setInterval(function () {
       tries++;
       var done = fn();
-      if ((done && tries > (minTries || 0)) || tries > 50) { clearInterval(timer); }
+      if ((done && tries > (minTries || 0)) || tries > 50) { clearInterval(timer); } // stop on success (after 'minTries' tries) or after 50 tries
     }, 200);
   }
-
-  /* The GFSB dropdown (same look as the one in the calendars).
-     options.extraClass: extra class for the wrapper.
-     options.alwaysDot: every item and the button show a colour square, even without colour.
-     Returns { wrap, add(key, name, color, onPick), select(key) }. */
+// Creates a custom dropdown. We use 'button' and 'ul' instead of 'select', because 'select' looks different in each browser and is hard to style.
   function createDropdown(options) {
-    var wrap = el('div', 'gfsb-dd' + (options.extraClass ? ' ' + options.extraClass : ''));
+    var wrap = el('div', 'gfsb-dd' + (options.extraClass ? ' ' + options.extraClass : '')); // main container; adds an extra class only if given
     var btn = el('button', 'gfsb-dd-btn');
     btn.type = 'button';
     var dot = el('i', 'gfsb-dot');
@@ -499,79 +490,70 @@
     btn.appendChild(dot);
     btn.appendChild(label);
     var list = el('ul', 'gfsb-dd-list');
-    var items = [];
-
+    var items = []; // stores the options, so 'select' can find them
+// Open/close logic: the button opens and closes the dropdown; clicking anywhere else or pressing Escape closes it.
     function close() { wrap.classList.remove('open'); }
-    btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('open'); });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('open'); }); // stopPropagation: the click does not reach 'document', so it does not close instantly
     document.addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
-    wrap.appendChild(btn);
+    wrap.appendChild(btn); // puts the button and the list inside the container
     wrap.appendChild(list);
-
+// Returns three things: 'wrap' (the dropdown, to insert it in the page), 'add' (adds an option) and 'select' (marks the chosen one).
     return {
       wrap: wrap,
-      add: function (key, name, color, onPick) {
+      add: function (key, name, color, onPick) { // adds one option to the list
         var li = el('li');
         var b = el('button', 'gfsb-dd-item');
         b.type = 'button';
-        if (color || options.alwaysDot) {
+        if (color || options.alwaysDot) { // colour dot only if there is a colour or alwaysDot is on
           var d = el('i', 'gfsb-dot');
           d.style.background = color || 'transparent';
           b.appendChild(d);
         }
         b.appendChild(document.createTextNode(name));
-        b.addEventListener('click', function () { onPick(); close(); });
+        b.addEventListener('click', function () { onPick(); close(); }); // on click: run the action, then close
         li.appendChild(b);
         list.appendChild(li);
         items.push({ key: key, name: name, color: color, el: b });
       },
-      /* mark the item with this key as the chosen one */
-      select: function (key) {
+      select: function (key) { // marks the chosen option and shows it on the button
         items.forEach(function (it) {
-          var on = it.key === key;
+          var on = it.key === key; // true only for the chosen option
           it.el.classList.toggle('on', on);
           if (on) {
             label.textContent = it.name;
             dot.style.background = it.color || 'transparent';
-            if (!options.alwaysDot) { dot.style.display = it.color ? 'inline-block' : 'none'; }
+            if (!options.alwaysDot) { dot.style.display = it.color ? 'inline-block' : 'none'; } // hides the button dot if there is no colour
           }
         });
       }
     };
   }
 
-
-  /* ---------------------------------------------------------------------
-     1. NEW RESERVATION FORM: "BOOKING" CARD AND "PARTICIPANTS" ACCORDION
-        The fields are moved, not copied, so LibreBooking keeps working with them.
-     --------------------------------------------------------------------- */
-  onReady(function () {
+  /* ===== 1. NEW RESERVATION: 'Booking' card and 'Participants' ===== */
+// Does nothing if we are not on the reservation form, or if it was already built.
+  onReady(function () { 
     var form = document.getElementById('form-reservation');
     if (!form) { return; }
-    // ":scope >" looks only at direct children of the form.
-    var row = form.querySelector(':scope > .row.gx-2');
+    var row = form.querySelector(':scope > .row.gx-2'); // ':scope >' looks only at direct children of the form
     if (!row || row.classList.contains('gfsb-built')) { return; }
-
+// Gets the original LibreBooking elements.
     var kids = Array.prototype.slice.call(row.children);
     var res = row.querySelector(':scope > #reservation-resources');
     var dates = row.querySelector(':scope > .reservationDates');
     var title = row.querySelector(':scope > .reservationTitle');
     var desc = row.querySelector(':scope > .reservationDescription');
-    var groups = kids.filter(function (k) { return k.classList.contains('form-group'); });
-    // The .form-group children are, in order: owner, participant list, accessories, invitees.
+    var groups = kids.filter(function (k) { return k.classList.contains('form-group'); }); // owner, participants and invitees share this class, so we take them by position
     var owner = groups[0];
     var part = groups[1];
     var inv = groups[groups.length - 1];
     var acc = row.querySelector(':scope > .form-group > .accessoriesDiv');
-    // If LibreBooking's structure is not the expected one, do nothing and keep the normal form.
-    if (!res || !dates || !title || !desc || !owner || !part || !inv || part === inv) { return; }
-
-    /* card with the booking fields */
+    if (!res || !dates || !title || !desc || !owner || !part || !inv || part === inv) { return; } // safety: if something is missing, keep the original LibreBooking form
+// Groups LibreBooking's fields into one card called 'Booking'.
     var card = el('div', 'gfsb-bk');
     owner.classList.add('gfsb-owner');
     [el('div', 'gfsb-bk-h', 'Booking'), res, dates, title, desc, owner].forEach(function (node) { card.appendChild(node); });
-
-    /* accordion with participants and invitees */
+// Creates a collapsible 'Participants' section (participants and invitees).
     var box = el('div', 'gfsb-acc');
     var btn = el('button', 'gfsb-acc-btn', 'Participants');
     btn.type = 'button';
@@ -581,43 +563,37 @@
     box.appendChild(btn);
     box.appendChild(body);
     btn.addEventListener('click', function () { box.classList.toggle('open'); });
-
+// Inserts the card and the section in order, hides the accessories block and marks the form as built.
     row.insertBefore(card, row.firstChild);
     row.insertBefore(box, card.nextSibling);
-    if (acc && acc.parentElement) { acc.parentElement.style.display = 'none'; } /* accessories are not used */
+    if (acc && acc.parentElement) { acc.parentElement.style.display = 'none'; }
     row.classList.add('gfsb-built');
   });
 
-
-  /* ---------------------------------------------------------------------
-     2. NEW RESERVATION FORM: ROOM DROPDOWN
-        Choosing a room does what the "Change" dialog does: it ticks that room
-        in the dialog and presses its confirm button, so LibreBooking changes the room itself.
-     --------------------------------------------------------------------- */
+  /* ===== 2. NEW RESERVATION: room dropdown ===== */
+// 'poll' waits until the resource list has loaded, then builds the room dropdown and adds it to the form.
   poll(function () {
     var host = document.getElementById('reservation-resources');
     if (!host) { return true; }
-    if (host.querySelector('.gfsb-dd')) { return true; }
-    // The room list (with names and colours) is read from LibreBooking's own "Change" dialog.
-    var boxes = document.querySelectorAll('#dialogResourceGroups .additionalResourceCheckbox');
-    var primary = document.getElementById('primaryResourceId');
-    if (!boxes.length || !primary) { return false; } /* the dialog is not loaded yet */
+    if (host.querySelector('.gfsb-dd')) { return true; } // already built: stop
+    var boxes = document.querySelectorAll('#dialogResourceGroups .additionalResourceCheckbox'); // reads rooms and colours from LibreBooking's own 'Change' dialog
+    var primary = document.getElementById('primaryResourceId'); // hidden field with the id of the selected room
+    if (!boxes.length || !primary) { return false; } // not loaded yet: 'poll' tries again
 
-    var seen = {};
+    var seen = {}; // avoids adding the same room twice
     var dd = createDropdown({ alwaysDot: true });
-    function sync() { dd.select(String(primary.value)); }
+    function sync() { dd.select(String(primary.value)); } // marks the room that is currently selected
 
     Array.prototype.forEach.call(boxes, function (cb) {
       var id = cb.getAttribute('resource-id');
-      // A room can appear twice in the dialog (once per group): add it only once.
       if (!id || seen[id]) { return; }
       seen[id] = true;
       var name = cb.parentElement.textContent.trim();
       dd.add(id, name, cb.getAttribute('reservation-color') || '', function () {
-        var dlg = window.jQuery('#dialogResourceGroups');
-        dlg.find('.additionalResourceCheckbox').prop('checked', false);
-        dlg.find('.additionalResourceCheckbox[resource-id="' + id + '"]').first().prop('checked', true);
-        window.jQuery('.btnConfirmAddResources').first().trigger('click');
+        var dlg = window.jQuery('#dialogResourceGroups'); // uses jQuery because LibreBooking does; it is already loaded in the page head
+        dlg.find('.additionalResourceCheckbox').prop('checked', false); // unticks every room in LibreBooking's hidden dialog
+        dlg.find('.additionalResourceCheckbox[resource-id="' + id + '"]').first().prop('checked', true); // ticks only the chosen room
+        window.jQuery('.btnConfirmAddResources').first().trigger('click'); // presses LibreBooking's own Confirm button
         sync();
       });
     });
@@ -626,27 +602,21 @@
     return true;
   });
 
-
-  /* ---------------------------------------------------------------------
-     3. FIND A TIME: ONE ROW PER QUESTION AND A ROOM DROPDOWN
-        "Any Resource" + the room list become one dropdown: "Any room" or one room.
-     --------------------------------------------------------------------- */
+  /* ===== 3. FIND A TIME ===== */
+// Redesigns the 'Find a Time' search form.
   onReady(function () {
     var page = document.querySelector('.page-search-availability');
     var form = document.getElementById('searchForm');
-    if (!page || !form || form.classList.contains('gfsb-built')) { return; }
+    if (!page || !form || form.classList.contains('gfsb-built')) { return; } // only on the Find a Time page, and only once
     var top = form.querySelector(':scope > .row.gy-2.mb-2');
     var any = document.getElementById('anyResource');
     var select = document.getElementById('resourceGroups');
     if (!top || !any || !select || top.children.length < 5) { return; }
-    // Columns of the original first row: 0 any resource, 1 room list, 2 hours, 3 minutes, 4 specific time.
-    var colHours = top.children[2], colMin = top.children[3], colSpec = top.children[4];
+    var colHours = top.children[2], colMin = top.children[3], colSpec = top.children[4]; // takes the fields by position (would break if LibreBooking changed the order)
     var kids = Array.prototype.slice.call(form.children);
-    // Original form blocks: 1 date shortcuts, 2 repeat, 3 "More Options".
-    var quick = kids[1], repeat = kids[2], more = kids[3];
+    var quick = kids[1], repeat = kids[2], more = kids[3]; // original form blocks: date shortcuts, repeat, More Options
 
-    /* a row: label on the left, the existing fields on the right */
-    function row(label, nodes, cls) {
+    function row(label, nodes, cls) { // builds one row: a label plus its controls
       var r = el('div', 'gfsb-fg' + (cls ? ' ' + cls : ''));
       var c = el('div', 'gfsb-ctl');
       nodes.forEach(function (n) { c.appendChild(n); });
@@ -655,55 +625,47 @@
       return r;
     }
 
-    /* room dropdown. Colours follow the order of the rooms. */
-    var colors = ['#00BCF2', '#FC5914', '#FFFF14', '#FF148A'];
+    var colors = ['#00BCF2', '#FC5914', '#FFFF14', '#FF148A']; // one colour per room
     var dd = createDropdown({ extraClass: 'gfsb-dd-wide' });
-    function sync() { dd.select(any.checked ? '' : String((window.jQuery(select).val() || [])[0] || '')); }
-    /* LibreBooking listens to the click on "Any Resource" (it enables or disables the room list) */
-    dd.add('', 'Any room', '', function () {
-      window.jQuery(select).val([]).trigger('change');
-      if (!any.checked) { any.click(); }
+    function sync() { dd.select(any.checked ? '' : String((window.jQuery(select).val() || [])[0] || '')); } // keeps the dropdown in step with the real form: 'Any room' or the chosen room
+     dd.add('', 'Any room', '', function () {
+      window.jQuery(select).val([]).trigger('change'); // 'change' tells LibreBooking that the value changed
+      if (!any.checked) { any.click(); } // ticks 'any resource' if it was not ticked
       sync();
     });
-    Array.prototype.forEach.call(select.options, function (o, i) {
+    Array.prototype.forEach.call(select.options, function (o, i) { // one dropdown option per room
       dd.add(o.value, o.textContent.trim(), colors[i % colors.length], function () {
-        if (any.checked) { any.click(); }
-        window.jQuery(select).val([o.value]).trigger('change');
+        if (any.checked) { any.click(); } // unticks 'any resource' before choosing a room
+        window.jQuery(select).val([o.value]).trigger('change'); // selects that room in the real (original) field
         sync();
       });
     });
 
-    top.classList.add('gfsb-hide'); /* the old checkbox and list stay in the page, hidden */
+    top.classList.add('gfsb-hide'); // hides the original row; its fields move into the new rows below
     [
       row('Room', [dd.wrap]),
       row('Length', [colHours, colMin], 'gfsb-len'),
       row('When', [quick]),
       row('Time of day', [colSpec]),
       row('Repeat', [repeat])
-    ].forEach(function (r) { form.insertBefore(r, more); });
+    ].forEach(function (r) { form.insertBefore(r, more); }); // puts the new rows before 'More Options'
     sync();
     form.classList.add('gfsb-built');
   });
 
-
-  /* ---------------------------------------------------------------------
-     4. RESOURCES (view_resources.php)
-     --------------------------------------------------------------------- */
+  /* ===== 4. RESOURCES PAGE ===== */
+// Redesigns the 'Resources' page: adds a short introduction, simplifies the room cards and adds booking buttons.
   (function () {
-    /* only on this page; the class lets the CSS apply from the first moment */
-    if (!/view_resources/.test(window.location.pathname)) { return; }
-    document.documentElement.classList.add('gfsb-rcpage');
+    if (!/view_resources/.test(window.location.pathname)) { return; } // stops if this is not the Resources page
+    document.documentElement.classList.add('gfsb-rcpage'); // adds a class so our CSS only applies to this page
 
-    /* technical rules that are hidden (texts of LibreBooking in English) */
-    var technical = /made up until|updated up until|deleted up until|end at any point|automatically granted|check in\/out|concurrent|no buffer/i;
-
-    poll(function () {
+    var technical = /made up until|updated up until|deleted up until|end at any point|automatically granted|check in\/out|concurrent|no buffer/i; // pattern to find technical rules that users don't need
+// Waits until the page and the room cards have loaded.
+    poll(function () { 
       var page = document.getElementById('page-manage-resources');
-      // Each room is one collapsible item in LibreBooking's table.
       var items = document.querySelectorAll('#resourcesTable tbody .accordion-item');
       if (!page || !items.length) { return false; }
-
-      /* intro text and the three steps */
+// Creates the introduction and the three steps, only once.
       if (!page.querySelector('.gfsb-rc-intro')) {
         var head = page.querySelector('.clearfix.border-bottom');
         var intro = el('p', 'gfsb-rc-intro', 'Resources are the rooms you can book. Look here to see what each room is like (how many people fit, where it is and its rules) before you book it.');
@@ -717,34 +679,31 @@
         head.parentNode.insertBefore(intro, head.nextSibling);
         head.parentNode.insertBefore(steps, intro.nextSibling);
       }
-
+// Cleans each room card and marks it with 'gfsb-rc' so it is not processed twice and CSS can style it.
       Array.prototype.forEach.call(items, function (item) {
         if (item.classList.contains('gfsb-rc')) { return; }
         item.classList.add('gfsb-rc');
 
-        /* room colour: LibreBooking prints it as a small swatch; the CSS uses it for the header */
         var sw = item.querySelector('.resourceImage [style*="background-color"]');
         var color = sw ? sw.style.backgroundColor : '';
-        if (color) { item.style.setProperty('--gfsb-rc', color); }
+        if (color) { item.style.setProperty('--gfsb-rc', color); } // saves the room colour for the CSS
 
-        /* keep only "Location" (shown as "Where") in the left column */
         Array.prototype.forEach.call(item.querySelectorAll('.resourceDetails > div:first-child .col-sm-9 > div'), function (line) {
           var label = line.querySelector('label');
           var name = label ? label.textContent.replace(':', '').trim() : '';
-          if (name === 'Location') { label.textContent = 'Where'; } else if (!line.classList.contains('title')) { line.classList.add('gfsb-off'); }
+          if (name === 'Location') { label.textContent = 'Where'; } else if (!line.classList.contains('title')) { line.classList.add('gfsb-off'); } // renames 'Location' to 'Where' and hides the other details (not the title)
         });
         Array.prototype.forEach.call(item.querySelectorAll('.fs-6.fw-bold'), function (l) {
-          if (l.textContent.trim() === 'Access') { l.textContent = 'Rules'; }
+          if (l.textContent.trim() === 'Access') { l.textContent = 'Rules'; } // renames 'Access' to 'Rules'
         });
         Array.prototype.forEach.call(item.querySelectorAll('.accessPlaceHolder > div, .durationPlaceHolder > div'), function (line) {
-          if (technical.test(line.textContent) || !line.textContent.trim()) { line.classList.add('gfsb-off'); }
+          if (technical.test(line.textContent) || !line.textContent.trim()) { line.classList.add('gfsb-off'); } // hides technical or empty lines
         });
-
-        /* two buttons at the bottom */
+// Adds the two buttons at the bottom of each card.
         var idEl = item.querySelector('input.id');
         var foot = el('div', 'gfsb-rc-f');
         var book = el('a', 'gfsb-rc-btn dark', 'Book this room');
-        book.href = 'reservation.php?rid=' + encodeURIComponent(idEl ? idEl.value : '');
+        book.href = 'reservation.php?rid=' + encodeURIComponent(idEl ? idEl.value : ''); // opens the reservation page with this room already chosen
         var free = el('a', 'gfsb-rc-btn', 'See free times');
         free.href = 'search-availability.php';
         foot.appendChild(book);
@@ -752,7 +711,7 @@
         item.appendChild(foot);
       });
       return true;
-    }, 5);
+    }, 5); // 5 = minimum tries, in case the page redraws late
   })();
 
 })();
